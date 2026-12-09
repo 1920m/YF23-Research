@@ -10,7 +10,9 @@ find_path(TINYGLTF_INCLUDE_DIR tiny_gltf.h REQUIRED)   # header-only, no CMake c
 
 add_library(yf23_physics STATIC
     src/atmo/ussa1976.cpp
+    src/core/elliptic.cpp
     src/data/specs.cpp
+    src/flight/rigid_body.cpp
     src/geometry/mesh.cpp
     src/geometry/planform.cpp
     src/geometry/yf23_wing.cpp
@@ -27,7 +29,9 @@ if(YF23_BUILD_TESTS)
     add_executable(yf23_physics_tests
         tests/test_atmosphere.cpp
         tests/test_mesh_frames.cpp
+        tests/test_numerics.cpp
         tests/test_planform.cpp
+        tests/test_rigid_body.cpp
         tests/test_specs.cpp
     )
     target_link_libraries(yf23_physics_tests PRIVATE yf23_physics Catch2::Catch2WithMain)

@@ -1,0 +1,27 @@
+{
+  "meta": {
+    "git_commit": "b220cce9889a95df4b2a2e75fc4931020e102a34",
+    "git_dirty": true,
+    "os": "Windows-10-10.0.26300-SP0",
+    "dependencies": {
+      "python": "3.11.1",
+      "jsbsim": "1.3.3"
+    },
+    "method": "JSBSim torque_free_body, AB4 rotational-rate integrator, dt 1e-4 s, vs yf23_physics DP5(4) 1e-13",
+    "tolerances": {
+      "abs_rad_s": 1e-06
+    },
+    "evidence": "cross-verification (code vs code)",
+    "units": "SI",
+    "created_utc": "2026-12-09T21:10:07Z"
+  },
+  "initial_inertial_rate_rad_s": [
+    1.00007292115,
+    0.0,
+    1.0
+  ],
+  "samples": 1001,
+  "worst_abs_diff_rad_s": 1.4442239626433206e-09,
+  "worst_at_t_s": 9.609999999990942,
+  "pass": true
+}

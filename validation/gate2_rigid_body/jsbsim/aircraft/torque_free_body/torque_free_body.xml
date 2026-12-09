@@ -1,0 +1,35 @@
+<?xml version="1.0"?>
+<!-- Gate 2 cross-check: a rigid body with no aerodynamics, engines or gear. Only the rotational equations matter.
+     Principal moments 1000 : 2000 : 3000 slug ft^2 (torque-free motion depends only on their ratios). -->
+<fdm_config name="torque_free_body" version="2.0" release="ALPHA">
+  <fileheader>
+    <author>YF23-Research</author>
+    <description>Torque-free rigid body for the Gate 2 code-to-code cross-check</description>
+  </fileheader>
+  <metrics>
+    <wingarea unit="FT2">1.0</wingarea>
+    <wingspan unit="FT">1.0</wingspan>
+    <chord unit="FT">1.0</chord>
+    <htailarea unit="FT2">0.0</htailarea>
+    <htailarm unit="FT">0.0</htailarm>
+    <vtailarea unit="FT2">0.0</vtailarea>
+    <vtailarm unit="FT">0.0</vtailarm>
+    <location name="AERORP" unit="IN"><x>0</x><y>0</y><z>0</z></location>
+    <location name="EYEPOINT" unit="IN"><x>0</x><y>0</y><z>0</z></location>
+    <location name="VRP" unit="IN"><x>0</x><y>0</y><z>0</z></location>
+  </metrics>
+  <mass_balance>
+    <ixx unit="SLUG*FT2">1000.0</ixx>
+    <iyy unit="SLUG*FT2">2000.0</iyy>
+    <izz unit="SLUG*FT2">3000.0</izz>
+    <ixy unit="SLUG*FT2">0.0</ixy>
+    <ixz unit="SLUG*FT2">0.0</ixz>
+    <iyz unit="SLUG*FT2">0.0</iyz>
+    <emptywt unit="LBS">1000.0</emptywt>
+    <location name="CG" unit="IN"><x>0</x><y>0</y><z>0</z></location>
+  </mass_balance>
+  <ground_reactions/>
+  <propulsion/>
+  <flight_control name="none"/>
+  <aerodynamics/>
+</fdm_config>

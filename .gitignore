@@ -46,3 +46,6 @@ data/yf23/geometry/*.npz
 blender/renders/
 # Live-view drop folder (any .blend here is appended into an open Blender by live_view.py)
 blender/live/
+
+# JSBSim default output files from cross-check runs
+JSBout*.csv

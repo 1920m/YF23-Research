@@ -1,0 +1,224 @@
+{
+ "adaptive_dp54": [
+  {
+   "accepted": 14,
+   "error_w_at_T": 0.0004982005173651549,
+   "evaluations": 104,
+   "rejected": 3,
+   "tol": 0.0001
+  },
+  {
+   "accepted": 21,
+   "error_w_at_T": 4.333884082641237e-05,
+   "evaluations": 152,
+   "rejected": 4,
+   "tol": 1e-05
+  },
+  {
+   "accepted": 33,
+   "error_w_at_T": 4.203610095232513e-06,
+   "evaluations": 224,
+   "rejected": 4,
+   "tol": 1.0000000000000002e-06
+  },
+  {
+   "accepted": 50,
+   "error_w_at_T": 5.152709514621989e-07,
+   "evaluations": 302,
+   "rejected": 0,
+   "tol": 1.0000000000000002e-07
+  },
+  {
+   "accepted": 79,
+   "error_w_at_T": 6.011747155643121e-08,
+   "evaluations": 476,
+   "rejected": 0,
+   "tol": 1.0000000000000002e-08
+  },
+  {
+   "accepted": 124,
+   "error_w_at_T": 6.2834581981974225e-09,
+   "evaluations": 746,
+   "rejected": 0,
+   "tol": 1.0000000000000003e-09
+  },
+  {
+   "accepted": 195,
+   "error_w_at_T": 6.328504387198564e-10,
+   "evaluations": 1172,
+   "rejected": 0,
+   "tol": 1.0000000000000003e-10
+  },
+  {
+   "accepted": 309,
+   "error_w_at_T": 6.315536982270942e-11,
+   "evaluations": 1856,
+   "rejected": 0,
+   "tol": 1.0000000000000003e-11
+  },
+  {
+   "accepted": 488,
+   "error_w_at_T": 6.2803096056995855e-12,
+   "evaluations": 2930,
+   "rejected": 0,
+   "tol": 1.0000000000000002e-12
+  },
+  {
+   "accepted": 773,
+   "error_w_at_T": 6.208367153703875e-13,
+   "evaluations": 4640,
+   "rejected": 0,
+   "tol": 1.0000000000000002e-13
+  }
+ ],
+ "fixed_step": {
+  "DP5": [
+   {
+    "energy_error": 3.228343967043301e-05,
+    "h": 0.4,
+    "max_error_w": 1.9029747052590196e-05
+   },
+   {
+    "energy_error": 1.0347605379212865e-06,
+    "h": 0.2,
+    "max_error_w": 6.362466064002703e-07
+   },
+   {
+    "energy_error": 3.1675537970343726e-08,
+    "h": 0.1,
+    "max_error_w": 1.918176195658816e-08
+   },
+   {
+    "energy_error": 9.712741722012197e-10,
+    "h": 0.05,
+    "max_error_w": 5.775454559042714e-10
+   },
+   {
+    "energy_error": 3.000355519588993e-11,
+    "h": 0.025,
+    "max_error_w": 1.7628565274208086e-11
+   },
+   {
+    "energy_error": 9.29700760821106e-13,
+    "h": 0.0125,
+    "max_error_w": 5.421219029244639e-13
+   },
+   {
+    "energy_error": 3.375077994860476e-14,
+    "h": 0.00625,
+    "max_error_w": 2.3203661214665772e-14
+   },
+   {
+    "energy_error": 7.549516567451064e-15,
+    "h": 0.003125,
+    "max_error_w": 6.994405055138486e-15
+   },
+   {
+    "energy_error": 5.773159728050814e-15,
+    "h": 0.0015625,
+    "max_error_w": 1.7708057242771247e-14
+   }
+  ],
+  "RK4": [
+   {
+    "energy_error": 0.0007837621553057339,
+    "h": 0.4,
+    "max_error_w": 0.0015356812303293221
+   },
+   {
+    "energy_error": 2.642804488428574e-05,
+    "h": 0.2,
+    "max_error_w": 0.0001055298661476467
+   },
+   {
+    "energy_error": 9.134433551771792e-07,
+    "h": 0.1,
+    "max_error_w": 6.8212833924663485e-06
+   },
+   {
+    "energy_error": 3.374277079970511e-08,
+    "h": 0.05,
+    "max_error_w": 4.32183373977324e-07
+   },
+   {
+    "energy_error": 1.3768906015343418e-09,
+    "h": 0.025,
+    "max_error_w": 2.7175137584656284e-08
+   },
+   {
+    "energy_error": 6.315414857738233e-11,
+    "h": 0.0125,
+    "max_error_w": 1.7032585897247543e-09
+   },
+   {
+    "energy_error": 3.240518964275907e-12,
+    "h": 0.00625,
+    "max_error_w": 1.0661538318856856e-10
+   },
+   {
+    "energy_error": 1.7541523789077473e-13,
+    "h": 0.003125,
+    "max_error_w": 6.655287432266732e-12
+   },
+   {
+    "energy_error": 3.552713678800501e-15,
+    "h": 0.0015625,
+    "max_error_w": 4.1100456371623295e-13
+   }
+  ]
+ },
+ "meta": {
+  "compiler": "MSVC",
+  "compiler_version": "194435226",
+  "created_utc": "2026-12-09T21:11:21Z",
+  "git_commit": "b220cce9889a95df4b2a2e75fc4931020e102a34",
+  "git_dirty": true,
+  "method": "Gate 2 convergence study: torque-free body I = (1, 2, 3), w0 = (1, 0, 1)",
+  "os": "Windows",
+  "reference": "Landau & Lifshitz sec. 37 Jacobi solution (core/elliptic), audited in scripts/audit/02",
+  "units": "SI"
+ },
+ "orbit_closure": [
+  {
+   "accepted": 34,
+   "closure_error_rel": 7.354550959637915e-05,
+   "tol": 1e-06
+  },
+  {
+   "accepted": 50,
+   "closure_error_rel": 2.8360084293153123e-06,
+   "tol": 1e-07
+  },
+  {
+   "accepted": 74,
+   "closure_error_rel": 7.626458692529148e-08,
+   "tol": 1e-08
+  },
+  {
+   "accepted": 114,
+   "closure_error_rel": 4.469089781750401e-09,
+   "tol": 1e-09
+  },
+  {
+   "accepted": 177,
+   "closure_error_rel": 9.227374255364031e-10,
+   "tol": 1e-10
+  },
+  {
+   "accepted": 277,
+   "closure_error_rel": 1.2038913794884401e-10,
+   "tol": 1.0000000000000001e-11
+  },
+  {
+   "accepted": 437,
+   "closure_error_rel": 1.3650249619989693e-11,
+   "tol": 1.0000000000000002e-12
+  },
+  {
+   "accepted": 690,
+   "closure_error_rel": 1.4597237837839353e-12,
+   "tol": 1.0000000000000002e-13
+  }
+ ],
+ "orbit_period_s": 5828.516637686015
+}
