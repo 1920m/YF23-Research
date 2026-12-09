@@ -1,0 +1,211 @@
+{
+  "_about": "Public YF-23A data for study and simulation. Every value has a source and a confidence tag: 'published' = stated by an official or primary source; 'secondary' = books/encyclopedias citing contractor figures; 'derived' = calculated here from published values; 'estimate' = measured off the FlightGear GPL model or assumed. Units SI unless the key says otherwise.",
+  "frame": "x aft from nose tip, y right, z up (metres), same as OpenVSP",
+  "identity": {
+    "designation": "YF-23A (Northrop internal DP117K)",
+    "prototypes": {
+      "PAV-1": {
+        "serial": "87-0800",
+        "engines": "P&W YF119-PW-100",
+        "nickname": "Black Widow II / Gray Ghost",
+        "first_flight": "1990-08-27"
+      },
+      "PAV-2": {
+        "serial": "87-0801",
+        "engines": "GE YF120-GE-100",
+        "first_flight": "1990-10-26"
+      }
+    },
+    "source": "AFMC History Office (Landis 2021); Wikipedia"
+  },
+  "dimensions": {
+    "length_m": {
+      "value": 20.55,
+      "ft": "67 ft 5 in",
+      "confidence": "published",
+      "source": "FAS, Wikipedia, Western Museum of Flight"
+    },
+    "span_m": {
+      "value": 13.28,
+      "ft": "43 ft 7 in",
+      "confidence": "published",
+      "source": "FAS, Wikipedia"
+    },
+    "height_m": {
+      "value": 4.24,
+      "ft": "13 ft 11 in",
+      "confidence": "published",
+      "source": "FAS, Wikipedia"
+    },
+    "wing_area_m2": {
+      "value": 88.3,
+      "ft2": 950,
+      "alt_values_ft2": [
+        900
+      ],
+      "confidence": "secondary",
+      "source": "Wikipedia and Vintage Aviation News give 950 ft2; some spec tables give 900 ft2. 950 ft2 is consistent with the planform built from published span + 40 deg sweeps (see derived_wing)."
+    }
+  },
+  "wing": {
+    "planform": "diamond (trapezoid with swept-forward trailing edge), symmetric",
+    "le_sweep_deg": {
+      "value": 40,
+      "confidence": "published",
+      "source": "Wikipedia design section"
+    },
+    "te_sweep_deg": {
+      "value": -40,
+      "confidence": "published",
+      "source": "Wikipedia design section (TE swept forward 40 deg)"
+    },
+    "airfoil": {
+      "value": "not published",
+      "assumption": "thin symmetric, ~4-5% t/c (NACA 64A00x-type, as on contemporary supersonic fighters)",
+      "confidence": "estimate"
+    },
+    "controls": "trailing-edge flaps (inboard) and ailerons (outboard), leading-edge slats; flaps+ailerons split for airbrake; differential for roll",
+    "derived_wing": {
+      "note": "Theoretical trapezoid through the fuselage, from span 13.28 m, area 88.3 m2, LE/TE sweep +/-40 deg. Matches the FlightGear mesh to within ~2%.",
+      "root_chord_m": 12.22,
+      "tip_chord_m": 1.07,
+      "taper_ratio": 0.088,
+      "aspect_ratio": 2.0,
+      "mac_m": 8.2,
+      "mac_y_m": 2.39,
+      "apex_x_m": 5.91,
+      "mac_le_x_m": 7.92,
+      "confidence": "derived"
+    }
+  },
+  "tail": {
+    "type": "two all-moving V-tails ('ruddervators'); pitch = opposite deflection, yaw = same deflection",
+    "cant_from_vertical_deg": {
+      "value": 50,
+      "confidence": "published",
+      "source": "Wikipedia design section",
+      "fgfs_model_measured": 47.6
+    },
+    "area_each_m2": {
+      "value": 7.8,
+      "confidence": "estimate",
+      "source": "measured off FlightGear model (exposed panel)"
+    },
+    "root_chord_m": {
+      "value": 4.0,
+      "confidence": "estimate"
+    },
+    "tip_chord_m": {
+      "value": 0.8,
+      "confidence": "estimate"
+    },
+    "panel_span_m": {
+      "value": 3.24,
+      "confidence": "estimate"
+    },
+    "root_le_x_m": {
+      "value": 16.3,
+      "confidence": "estimate"
+    },
+    "root_y_m": {
+      "value": 2.6,
+      "confidence": "estimate"
+    }
+  },
+  "mass": {
+    "empty_lb": {
+      "value": 29000,
+      "kg": 13154,
+      "confidence": "secondary",
+      "note": "contractor figure WITHOUT engines - not a true empty weight"
+    },
+    "combat_lb": {
+      "value": 51320,
+      "kg": 23280,
+      "confidence": "secondary",
+      "source": "Wikipedia"
+    },
+    "max_takeoff_lb": {
+      "value": 64000,
+      "kg": 29030,
+      "confidence": "secondary",
+      "source": "FAS, Wikipedia (estimate, not certified)"
+    },
+    "internal_fuel": {
+      "value": "not published",
+      "confidence": "unknown"
+    },
+    "inertia": {
+      "value": "not published",
+      "note": "estimate with radius-of-gyration method in the sim stage",
+      "confidence": "unknown"
+    }
+  },
+  "propulsion": {
+    "count": 2,
+    "PAV-1": "P&W YF119-PW-100",
+    "PAV-2": "GE YF120-GE-100 (variable cycle)",
+    "thrust_wet_lbf_each": {
+      "value": 35000,
+      "alt": 30000,
+      "kN": 156,
+      "confidence": "secondary",
+      "source": "NMUSAF fact sheet gives ~35,000 lb for the YF119; Wikipedia gives 30,000 or 35,000"
+    },
+    "thrust_dry_lbf_each": {
+      "value": 23500,
+      "kN": 105,
+      "confidence": "secondary",
+      "note": "listed for YF120 only"
+    },
+    "intakes": "fixed geometry, trapezoidal, under wing; porous boundary-layer bleed panels; S-ducts hide compressor faces",
+    "nozzles": "2D single-expansion ramp nozzles (SERN) exhausting into troughs in the aft deck, Lamilloy-tiled; no thrust vectoring"
+  },
+  "performance": {
+    "max_mach": {
+      "value": "~2 (design 2.2)",
+      "confidence": "secondary",
+      "source": "NMUSAF 'approx Mach 2'; Wikipedia 2.2"
+    },
+    "max_mach_flown_PAV1": {
+      "value": 1.8,
+      "confidence": "published",
+      "source": "AFMC History Office (Landis 2021) - flutter surge, 30 Nov 1990"
+    },
+    "supercruise_mach": {
+      "PAV-1_tested": 1.5,
+      "PAV-2_quoted": 1.72,
+      "confidence": "PAV-1 published; PAV-2 secondary",
+      "note": "AFMC says PAV-2's max supercruise was never released but was 'significantly faster'"
+    },
+    "service_ceiling_ft": {
+      "value": 65000,
+      "confidence": "secondary"
+    },
+    "ferry_range_nmi": {
+      "value": 2400,
+      "confidence": "secondary"
+    },
+    "g_limit_tested": {
+      "value": 7.1,
+      "confidence": "secondary"
+    },
+    "trimmed_aoa_deg": {
+      "value": 60,
+      "confidence": "secondary",
+      "source": "Paul Metz, quoted on Wikipedia"
+    },
+    "approach": {
+      "value": "not published",
+      "fgfs_guess": "165 kt at 9 deg AoA",
+      "confidence": "estimate"
+    },
+    "combat_range_nmi": {
+      "value": "700-800",
+      "confidence": "secondary",
+      "source": "Wikipedia 700-800; FAS and Western Museum of Flight give 750-800 nmi range"
+    }
+  },
+  "flight_controls": "fly-by-wire with relaxed static stability (unstable in pitch, so the flight control computer keeps it flyable)",
+  "landing_gear": "tricycle; F-15 nose gear, F/A-18 main gear parts"
+}

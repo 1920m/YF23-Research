@@ -1,0 +1,43 @@
+# Build output
+build/
+out/
+cmake-build-*/
+
+# vcpkg
+vcpkg_installed/
+
+# Machine-specific CMake presets
+CMakeUserPresets.json
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+imgui.ini
+
+# Compiled shaders
+*.spv
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Python
+__pycache__/
+.venv/
+
+# Blender autosaves
+*.blend1
+
+# LaTeX build artefacts (main.pdf is a tracked deliverable)
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+
+# Large generated geometry (regenerate with scripts/geometry/)
+data/yf23/geometry/*.stl
+data/yf23/geometry/*.npz

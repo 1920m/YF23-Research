@@ -1,0 +1,36 @@
+{
+  "name": "yf23-research-sim",
+  "version-string": "0.0.1",
+  "description": "YF-23 study: aerodynamics, 6-DOF flight dynamics, fly-by-wire and radar cross-section, validated against published data.",
+  "dependencies": [
+    "eigen3",
+    "catch2",
+    "spdlog",
+    "nlohmann-json",
+    "tinygltf"
+  ],
+  "features": {
+    "bench": {
+      "description": "Google Benchmark micro-benchmarks",
+      "dependencies": [ "benchmark" ]
+    },
+    "science": {
+      "description": "Studies that need optimisation (trim, LQR, fitting)",
+      "dependencies": [ "ceres" ]
+    },
+    "engine": {
+      "description": "Vulkan 1.3 renderer + GPU compute (RCS ray tracing, flight visualisation)",
+      "dependencies": [
+        "glfw3",
+        { "name": "imgui", "features": [ "docking-experimental", "glfw-binding", "vulkan-binding" ] },
+        "vulkan-headers",
+        "volk",
+        "vulkan-memory-allocator",
+        "vk-bootstrap",
+        "shaderc",
+        "vulkan-validationlayers",
+        "glm"
+      ]
+    }
+  }
+}
