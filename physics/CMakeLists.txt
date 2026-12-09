@@ -9,6 +9,7 @@ find_package(Eigen3 CONFIG REQUIRED)
 find_path(TINYGLTF_INCLUDE_DIR tiny_gltf.h REQUIRED)   # header-only, no CMake config in vcpkg
 
 add_library(yf23_physics STATIC
+    src/atmo/ussa1976.cpp
     src/data/specs.cpp
     src/geometry/mesh.cpp
     src/geometry/planform.cpp
@@ -24,6 +25,7 @@ target_link_libraries(yf23_physics PUBLIC Eigen3::Eigen PRIVATE nlohmann_json::n
 if(YF23_BUILD_TESTS)
     find_package(Catch2 3 CONFIG REQUIRED)
     add_executable(yf23_physics_tests
+        tests/test_atmosphere.cpp
         tests/test_mesh_frames.cpp
         tests/test_planform.cpp
         tests/test_specs.cpp

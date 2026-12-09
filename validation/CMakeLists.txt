@@ -7,3 +7,6 @@ target_link_libraries(gate0_measure_glb PRIVATE yf23_physics nlohmann_json::nloh
 
 add_executable(gate0_planform_values gate0_geometry/planform_values.cpp)
 target_link_libraries(gate0_planform_values PRIVATE yf23_physics nlohmann_json::nlohmann_json)
+
+add_executable(gate1_atmosphere_table gate1_atmosphere/atmosphere_table.cpp)
+target_link_libraries(gate1_atmosphere_table PRIVATE yf23_physics nlohmann_json::nlohmann_json)
