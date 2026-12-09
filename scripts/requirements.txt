@@ -7,3 +7,4 @@ scipy>=1.13
 matplotlib>=3.8
 scikit-image>=0.24
 shapely>=2.0
+sympy==1.14.0
