@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "git_commit": "5004718cabd472039ccb0404e7e9dcc407576978",
+    "git_dirty": false,
+    "os": "Windows-10-10.0.26300-SP0",
+    "dependencies": {
+      "python": "3.11.1",
+      "openvsp": "OpenVSP 3.57.1"
+    },
+    "method": "OpenVSP WING from span, root/tip chord, LE sweep; TotalArea, TotalSpan, TotalAR, MAC, Taper, Sec_Sweep at TE",
+    "tolerances": {
+      "rel": 1e-12
+    },
+    "assumptions": [
+      "R-001",
+      "R-002"
+    ],
+    "evidence": "cross-verification (code vs code)",
+    "units": "SI",
+    "created_utc": "2026-12-09T20:27:13Z"
+  },
+  "comparison": {
+    "span_m": {
+      "yf23_physics": 13.28,
+      "openvsp": 13.28,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    "area_m2": {
+      "yf23_physics": 88.25788800000001,
+      "openvsp": 88.25788800000001,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    "aspect_ratio": {
+      "yf23_physics": 1.9982168619307996,
+      "openvsp": 1.9982168619307996,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    "mac_m": {
+      "yf23_physics": 8.202917759031118,
+      "openvsp": 8.202917759031122,
+      "rel_diff": 4.331036569139183e-16,
+      "pass": true
+    },
+    "taper_ratio": {
+      "yf23_physics": 0.08793121591281657,
+      "openvsp": 0.08793121591281654,
+      "rel_diff": 3.15650992966462e-16,
+      "pass": true
+    },
+    "te_sweep_rad": {
+      "yf23_physics": -0.6981317007977318,
+      "openvsp": -0.6981317007977319,
+      "rel_diff": 1.5902773407317583e-16,
+      "pass": true
+    }
+  },
+  "pass": true
+}
