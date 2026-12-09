@@ -41,3 +41,6 @@ paper/*.toc
 # Large generated geometry (regenerate with scripts/geometry/)
 data/yf23/geometry/*.stl
 data/yf23/geometry/*.npz
+
+# Blender renders (regenerate with blender/scripts/build_master.py)
+blender/renders/
