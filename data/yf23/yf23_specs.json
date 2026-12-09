@@ -38,8 +38,9 @@
       "source": "FAS, Wikipedia"
     },
     "wing_area_m2": {
-      "value": 88.3,
+      "value": 88.258,
       "ft2": 950,
+      "definition": "Defined once as exactly 950 ft2. With 1 ft = 0.3048 m exactly, 950 ft2 = 88.257888 m2; 88.258 is that value rounded. Code computes it from ft2, and every derived_wing value uses it.",
       "alt_values_ft2": [
         900
       ],
@@ -66,14 +67,18 @@
     },
     "controls": "trailing-edge flaps (inboard) and ailerons (outboard), leading-edge slats; flaps+ailerons split for airbrake; differential for roll",
     "derived_wing": {
-      "note": "Theoretical trapezoid through the fuselage, from span 13.28 m, area 88.3 m2, LE/TE sweep +/-40 deg. Matches the FlightGear mesh to within ~2%.",
+      "note": "Theoretical trapezoid through the fuselage, from span 13.28 m, area exactly 950 ft2 (88.258 m2), LE/TE sweep +/-40 deg. Matches the FlightGear mesh to within ~2%. Everything here is derived except apex_x_m, which is measured; mac_le_x_m inherits its uncertainty.",
       "root_chord_m": 12.22,
       "tip_chord_m": 1.07,
       "taper_ratio": 0.088,
       "aspect_ratio": 2.0,
       "mac_m": 8.2,
       "mac_y_m": 2.39,
-      "apex_x_m": 5.91,
+      "apex_x_m": {
+        "value": 5.91,
+        "confidence": "estimate",
+        "source": "Measured off the FlightGear model: where the extended leading edges meet the centreline. Span, area and sweep fix the shape of the planform but not where it sits along x."
+      },
       "mac_le_x_m": 7.92,
       "confidence": "derived"
     }

@@ -39,8 +39,8 @@ tan40 = np.tan(np.radians(spec["wing"]["le_sweep_deg"]["value"]))
 wing = asb.Wing(
     name="Wing", symmetric=True,
     xsecs=[
-        asb.WingXSec(xyz_le=[W["apex_x_m"], 0, 0], chord=W["root_chord_m"], airfoil=asb.Airfoil("naca0005")),
-        asb.WingXSec(xyz_le=[W["apex_x_m"] + b / 2 * tan40, b / 2, 0], chord=W["tip_chord_m"], airfoil=asb.Airfoil("naca0004")),
+        asb.WingXSec(xyz_le=[W["apex_x_m"]["value"], 0, 0], chord=W["root_chord_m"], airfoil=asb.Airfoil("naca0005")),
+        asb.WingXSec(xyz_le=[W["apex_x_m"]["value"] + b / 2 * tan40, b / 2, 0], chord=W["tip_chord_m"], airfoil=asb.Airfoil("naca0004")),
     ],
 )
 
