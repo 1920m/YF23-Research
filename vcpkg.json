@@ -2,6 +2,7 @@
   "name": "yf23-research-sim",
   "version-string": "0.0.1",
   "description": "YF-23 study: aerodynamics, 6-DOF flight dynamics, fly-by-wire and radar cross-section, validated against published data.",
+  "builtin-baseline": "cdf9806d2285c3a1894247ee2f53172f75f315e8",
   "dependencies": [
     "eigen3",
     "catch2",
