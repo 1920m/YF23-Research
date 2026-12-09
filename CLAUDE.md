@@ -11,6 +11,7 @@ A from-the-equations-up study of the Northrop YF-23 "Black Widow II": geometry, 
 
 ## Current state
 - Structure only: folders, root `CMakeLists.txt`, `CMakePresets.json`, `vcpkg.json`, roadmap, syllabus. No physics code yet.
+- Tools set up 2026-12-09, see `docs/SETUP.md`: `cmake --preset core-dev` configures (vcpkg baseline pinned), `.venv` holds the Python packages, MCP servers `blender` and `sculta` are in `.mcp.json`.
 - Next step: **Gate 0 (geometry and reference values)**, then Gate 1 (ISA atmosphere) as the first C++ module with `physics/CMakeLists.txt`.
 
 ## Stack and conventions
