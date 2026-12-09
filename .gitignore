@@ -44,3 +44,5 @@ data/yf23/geometry/*.npz
 
 # Blender renders (regenerate with blender/scripts/build_master.py)
 blender/renders/
+# Live-view drop folder (any .blend here is appended into an open Blender by live_view.py)
+blender/live/
