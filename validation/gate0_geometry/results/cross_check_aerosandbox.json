@@ -1,0 +1,61 @@
+{
+  "meta": {
+    "git_commit": "25e1113ca6790b13942ea3dc84d820acaee31c2f",
+    "git_dirty": true,
+    "os": "Windows-10-10.0.26300-SP0",
+    "dependencies": {
+      "python": "3.11.1",
+      "aerosandbox": "4.2.10"
+    },
+    "method": "AeroSandbox Wing geometry methods on the same trapezoid",
+    "tolerances": {
+      "rel": 1e-12
+    },
+    "assumptions": [
+      "R-001",
+      "R-002"
+    ],
+    "evidence": "cross-verification (code vs code)",
+    "units": "SI",
+    "created_utc": "2026-12-09T20:25:10Z"
+  },
+  "comparison": {
+    "span_m": {
+      "yf23_physics": 13.28,
+      "aerosandbox": 13.28,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    "area_m2": {
+      "yf23_physics": 88.25788800000001,
+      "aerosandbox": 88.257888,
+      "rel_diff": 1.6101512326243295e-16,
+      "pass": true
+    },
+    "aspect_ratio": {
+      "yf23_physics": 1.9982168619307996,
+      "aerosandbox": 1.9982168619307998,
+      "rel_diff": 1.1112137483940468e-16,
+      "pass": true
+    },
+    "taper_ratio": {
+      "yf23_physics": 0.08793121591281657,
+      "aerosandbox": 0.08793121591281657,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    "mac_m": {
+      "yf23_physics": 8.202917759031118,
+      "aerosandbox": 8.202917759031118,
+      "rel_diff": 0.0,
+      "pass": true
+    },
+    "mac_le_x_m": {
+      "yf23_physics": 7.917314546595421,
+      "aerosandbox": 7.917314546595421,
+      "rel_diff": 0.0,
+      "pass": true
+    }
+  },
+  "pass": true
+}

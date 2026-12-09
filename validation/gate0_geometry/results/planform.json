@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "assumptions": [
+      "R-001",
+      "R-002"
+    ],
+    "compiler": "MSVC",
+    "compiler_version": "194435226",
+    "created_utc": "2026-12-09T20:24:49Z",
+    "datasets": {
+      "yf23_specs.json": "span_m, wing_area_ft2, le/te_sweep_deg, apex_x_m"
+    },
+    "git_commit": "25e1113ca6790b13942ea3dc84d820acaee31c2f",
+    "git_dirty": true,
+    "method": "closed-form trapezoid (physics/geometry/planform), audited in scripts/audit/00_planform.py",
+    "os": "Windows",
+    "units": "SI"
+  },
+  "values": {
+    "apex_x_m": {
+      "class": "C",
+      "value": 5.91
+    },
+    "area_m2": {
+      "class": "B",
+      "value": 88.25788800000001
+    },
+    "aspect_ratio": {
+      "class": "B",
+      "value": 1.9982168619307996
+    },
+    "le_sweep_rad": {
+      "class": "B",
+      "value": 0.6981317007977318
+    },
+    "mac_le_x_m": {
+      "class": "C",
+      "value": 7.917314546595421
+    },
+    "mac_m": {
+      "class": "B",
+      "value": 8.202917759031118
+    },
+    "mac_y_m": {
+      "class": "B",
+      "value": 2.3922243223717103
+    },
+    "root_chord_m": {
+      "class": "B",
+      "value": 12.217546852221957
+    },
+    "span_m": {
+      "class": "B",
+      "value": 13.28
+    },
+    "taper_ratio": {
+      "class": "B",
+      "value": 0.08793121591281657
+    },
+    "te_sweep_rad": {
+      "class": "B",
+      "value": -0.6981317007977318
+    },
+    "tip_chord_m": {
+      "class": "B",
+      "value": 1.0743037501876813
+    }
+  }
+}
