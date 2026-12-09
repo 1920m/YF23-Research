@@ -1,0 +1,6 @@
+# Validation and verification tools: small programs that write result JSON with a meta block.
+# They use yf23_physics and never modify it.
+find_package(nlohmann_json CONFIG REQUIRED)
+
+add_executable(gate0_measure_glb gate0_geometry/measure_glb.cpp)
+target_link_libraries(gate0_measure_glb PRIVATE yf23_physics nlohmann_json::nlohmann_json)
