@@ -9,6 +9,7 @@ find_package(Eigen3 CONFIG REQUIRED)
 find_path(TINYGLTF_INCLUDE_DIR tiny_gltf.h REQUIRED)   # header-only, no CMake config in vcpkg
 
 add_library(yf23_physics STATIC
+    src/aero/vlm.cpp
     src/atmo/ussa1976.cpp
     src/core/elliptic.cpp
     src/data/specs.cpp
@@ -33,6 +34,7 @@ if(YF23_BUILD_TESTS)
         tests/test_planform.cpp
         tests/test_rigid_body.cpp
         tests/test_specs.cpp
+        tests/test_vlm.cpp
     )
     target_link_libraries(yf23_physics_tests PRIVATE yf23_physics Catch2::Catch2WithMain)
     target_compile_definitions(yf23_physics_tests PRIVATE

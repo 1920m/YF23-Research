@@ -1,0 +1,88 @@
+{
+  "meta": {
+    "git_commit": "038c75ec96d0b98452aaf99bc832dca775ca18f2",
+    "git_dirty": true,
+    "os": "Windows-10-10.0.26300-SP0",
+    "dependencies": {
+      "python": "3.11.1",
+      "aerosandbox": "4.2.10"
+    },
+    "method": "AeroSandbox VortexLatticeMethod (horseshoes), flat trapezoid wing alone, cosine spanwise per half, uniform chordwise; CL_alpha = CL/sin(0.5 deg); Richardson with observed order on the last 3 meshes",
+    "criterion": "|ext_ours - ext_asb| <= |finest-ext|_ours + |finest-ext|_asb",
+    "assumptions": [
+      "R-001",
+      "R-002",
+      "R-026"
+    ],
+    "evidence": "cross-verification (code vs code)",
+    "units": "SI",
+    "created_utc": "2026-12-09T21:45:47Z"
+  },
+  "aerosandbox": [
+    {
+      "nc": 2,
+      "ns": 8,
+      "CL_alpha": 2.66251250739557,
+      "Cm_alpha": -0.032858903845145275,
+      "x_np_m": 10.069278773098782
+    },
+    {
+      "nc": 4,
+      "ns": 16,
+      "CL_alpha": 2.556879221138476,
+      "Cm_alpha": -0.010516943402984745,
+      "x_np_m": 10.00178418850974
+    },
+    {
+      "nc": 8,
+      "ns": 32,
+      "CL_alpha": 2.5027022861814805,
+      "Cm_alpha": -0.0020043943754321216,
+      "x_np_m": 9.974613638008979
+    },
+    {
+      "nc": 16,
+      "ns": 64,
+      "CL_alpha": 2.475232333986398,
+      "Cm_alpha": 0.0014966535610850238,
+      "x_np_m": 9.963084077779458
+    }
+  ],
+  "comparison": {
+    "CL_alpha": {
+      "ours": {
+        "order": 1.0014412066904919,
+        "extrapolated": 2.4475780829937896,
+        "U": 0.015947560507690195,
+        "finest": 2.46352564350148
+      },
+      "aerosandbox": {
+        "order": 0.9798243760834263,
+        "extrapolated": 2.446977615723119,
+        "U": 0.028254718263279077,
+        "finest": 2.475232333986398
+      },
+      "abs_diff": 0.000600467270670535,
+      "allowed": 0.04420227877096927,
+      "pass": true
+    },
+    "x_np_m": {
+      "ours": {
+        "order": 1.0161374732249566,
+        "extrapolated": 9.95414828097286,
+        "U": 0.004801838965983407,
+        "finest": 9.958950119938843
+      },
+      "aerosandbox": {
+        "order": 1.2367063106921774,
+        "extrapolated": 9.954585206750137,
+        "U": 0.008498871029321009,
+        "finest": 9.963084077779458
+      },
+      "abs_diff": 0.00043692577727760806,
+      "allowed": 0.013300709995304416,
+      "pass": true
+    }
+  },
+  "pass": true
+}

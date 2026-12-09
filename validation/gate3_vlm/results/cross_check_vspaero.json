@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "git_commit": "038c75ec96d0b98452aaf99bc832dca775ca18f2",
+    "git_dirty": true,
+    "os": "Windows-10-10.0.26300-SP0",
+    "dependencies": {
+      "python": "3.11.1",
+      "openvsp": "OpenVSP 3.57.1"
+    },
+    "method": "VSPAERO VLM (thin surface) on yf23_planform.vsp3, Mach -> 0, fixed wake, CLi and CMiy at 0.5 deg; 3x3 mesh sweep (no asymptotic convergence: R-027)",
+    "criterion": "our Richardson-extrapolated value inside VSPAERO's [min, max] over the mesh sweep",
+    "assumptions": [
+      "R-001",
+      "R-002",
+      "R-026",
+      "R-027"
+    ],
+    "evidence": "consistency band (code vs code), weaker than cross-verification",
+    "units": "SI",
+    "created_utc": "2026-12-09T22:01:45Z"
+  },
+  "vspaero": [
+    {
+      "nc": 8,
+      "ns": 64,
+      "tess_w": 17,
+      "sect_tess_u": 33,
+      "CL_alpha": 2.477321124749712,
+      "Cm_alpha": 0.08528604829931428,
+      "x_np_m": 9.685644408356337
+    },
+    {
+      "nc": 8,
+      "ns": 128,
+      "tess_w": 17,
+      "sect_tess_u": 65,
+      "CL_alpha": 2.4303291385168686,
+      "Cm_alpha": 0.0989348463844414,
+      "x_np_m": 9.63411620861639
+    },
+    {
+      "nc": 8,
+      "ns": 256,
+      "tess_w": 17,
+      "sect_tess_u": 129,
+      "CL_alpha": 2.4113884542062625,
+      "Cm_alpha": 0.10063739707053766,
+      "x_np_m": 9.625701677210682
+    },
+    {
+      "nc": 16,
+      "ns": 64,
+      "tess_w": 33,
+      "sect_tess_u": 33,
+      "CL_alpha": 2.4960372566018574,
+      "Cm_alpha": 0.02776498440247538,
+      "x_np_m": 9.876797798808566
+    },
+    {
+      "nc": 16,
+      "ns": 128,
+      "tess_w": 33,
+      "sect_tess_u": 65,
+      "CL_alpha": 2.4564851123328846,
+      "Cm_alpha": 0.03472884640834514,
+      "x_np_m": 9.852074274375937
+    },
+    {
+      "nc": 16,
+      "ns": 256,
+      "tess_w": 33,
+      "sect_tess_u": 129,
+      "CL_alpha": 2.423602968891943,
+      "Cm_alpha": 0.043157881277189274,
+      "x_np_m": 9.821971978967985
+    },
+    {
+      "nc": 32,
+      "ns": 64,
+      "tess_w": 65,
+      "sect_tess_u": 33,
+      "CL_alpha": 2.5070077753166258,
+      "Cm_alpha": 0.001813246047408901,
+      "x_np_m": 9.962111053735189
+    },
+    {
+      "nc": 32,
+      "ns": 128,
+      "tess_w": 65,
+      "sect_tess_u": 65,
+      "CL_alpha": 2.466734144725713,
+      "Cm_alpha": 0.005428505505859353,
+      "x_np_m": 9.949991946041429
+    },
+    {
+      "nc": 32,
+      "ns": 256,
+      "tess_w": 65,
+      "sect_tess_u": 129,
+      "CL_alpha": 2.43989736728481,
+      "Cm_alpha": 0.008426282803032393,
+      "x_np_m": 9.939714882934997
+    }
+  ],
+  "comparison": {
+    "CL_alpha": {
+      "ours": {
+        "order": 1.0014412066904919,
+        "extrapolated": 2.4475780829937896,
+        "U": 0.015947560507690195,
+        "finest": 2.46352564350148
+      },
+      "vspaero_band": [
+        2.4113884542062625,
+        2.5070077753166258
+      ],
+      "band_half_width_rel": 0.019441158590762606,
+      "pass": true
+    },
+    "x_np_m": {
+      "ours": {
+        "order": 1.0161374732249566,
+        "extrapolated": 9.95414828097286,
+        "U": 0.004801838965983407,
+        "finest": 9.958950119938843
+      },
+      "vspaero_band": [
+        9.625701677210682,
+        9.962111053735189
+      ],
+      "band_half_width_rel": 0.017174422746702587,
+      "pass": true
+    }
+  },
+  "pass": true
+}
