@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "blender": {
+      "type": "stdio",
+      "command": "${USERPROFILE}/.local/bin/uvx.exe",
+      "args": ["mcp-for-blender@2.5.2"],
+      "env": {
+        "BLENDER_MCP_DISABLE_TELEMETRY": "true"
+      }
+    },
+    "sculta": {
+      "type": "stdio",
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "-p", "sculta-3d@0.4.6", "sculta-mcp"]
+    }
+  }
+}
