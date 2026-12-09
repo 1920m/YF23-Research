@@ -1,6 +1,6 @@
 {
-  "_about": "Public YF-23A data for study and simulation. Every value has a source and a confidence tag: 'published' = stated by an official or primary source; 'secondary' = books/encyclopedias citing contractor figures; 'derived' = calculated here from published values; 'estimate' = measured off the FlightGear GPL model or assumed. Units SI unless the key says otherwise.",
-  "frame": "x aft from nose tip, y right, z up (metres), same as OpenVSP",
+  "_about": "Public YF-23A data for study and simulation. Each value carries: class A-D (A = primary documentation, B = reliable secondary, C = inferred or measured off a model of unknown fidelity, D = assumed or unconstrained), provenance (published / derived / inferred / assumed), source, and the date recorded. Definitions: docs/research/METHODOLOGY.md section 11. Units: SI unless the key suffix says otherwise (_ft2, _lb, _lbf, _deg, _ft, _nmi); code converts on load.",
+  "frame": "Geometry frame G: x aft from nose tip, y right, z up (metres), same as OpenVSP. See docs/CONVENTIONS.md.",
   "identity": {
     "designation": "YF-23A (Northrop internal DP117K)",
     "prototypes": {
@@ -20,54 +20,74 @@
   },
   "dimensions": {
     "length_m": {
+      "symbol": "L",
       "value": 20.55,
       "ft": "67 ft 5 in",
-      "confidence": "published",
-      "source": "FAS, Wikipedia, Western Museum of Flight"
+      "source": "FAS, Wikipedia, Western Museum of Flight",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "span_m": {
+      "symbol": "b",
       "value": 13.28,
       "ft": "43 ft 7 in",
-      "confidence": "published",
-      "source": "FAS, Wikipedia"
+      "source": "FAS, Wikipedia",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "height_m": {
+      "symbol": "h",
       "value": 4.24,
       "ft": "13 ft 11 in",
-      "confidence": "published",
-      "source": "FAS, Wikipedia"
+      "source": "FAS, Wikipedia",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
-    "wing_area_m2": {
-      "value": 88.258,
-      "ft2": 950,
-      "definition": "Defined once as exactly 950 ft2. With 1 ft = 0.3048 m exactly, 950 ft2 = 88.257888 m2; 88.258 is that value rounded. Code computes it from ft2, and every derived_wing value uses it.",
+    "wing_area_ft2": {
+      "symbol": "S",
+      "value": 950,
+      "m2": 88.257888,
+      "definition": "Defined as exactly 950 ft2; with 1 ft = 0.3048 m exactly this is 88.257888 m2. Code reads 950 ft2 and converts.",
       "alt_values_ft2": [
         900
       ],
-      "confidence": "secondary",
-      "source": "Wikipedia and Vintage Aviation News give 950 ft2; some spec tables give 900 ft2. 950 ft2 is consistent with the planform built from published span + 40 deg sweeps (see derived_wing)."
+      "source": "Wikipedia and Vintage Aviation News give 950 ft2; some spec tables give 900 ft2. 950 ft2 is consistent with the planform built from published span + 40 deg sweeps (see derived_wing).",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     }
   },
   "wing": {
     "planform": "diamond (trapezoid with swept-forward trailing edge), symmetric",
     "le_sweep_deg": {
+      "symbol": "Lambda_LE",
       "value": 40,
-      "confidence": "published",
-      "source": "Wikipedia design section"
+      "source": "Wikipedia design section",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "te_sweep_deg": {
+      "symbol": "Lambda_TE",
       "value": -40,
-      "confidence": "published",
-      "source": "Wikipedia design section (TE swept forward 40 deg)"
+      "source": "Wikipedia design section (TE swept forward 40 deg)",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "airfoil": {
       "value": "not published",
       "assumption": "thin symmetric, ~4-5% t/c (NACA 64A00x-type, as on contemporary supersonic fighters)",
-      "confidence": "estimate"
+      "class": "D",
+      "provenance": "assumed",
+      "recorded": "2026-12-09"
     },
     "controls": "trailing-edge flaps (inboard) and ailerons (outboard), leading-edge slats; flaps+ailerons split for airbrake; differential for roll",
     "derived_wing": {
-      "note": "Theoretical trapezoid through the fuselage, from span 13.28 m, area exactly 950 ft2 (88.258 m2), LE/TE sweep +/-40 deg. Matches the FlightGear mesh to within ~2%. Everything here is derived except apex_x_m, which is measured; mac_le_x_m inherits its uncertainty.",
+      "note": "Rounded reference copy of what physics/geometry/planform computes (Gate 0 step 0.1; audit: scripts/audit/00_planform.py). Code never reads these: it derives them from span, area and sweeps. Theoretical trapezoid through the fuselage.",
       "root_chord_m": 12.22,
       "tip_chord_m": 1.07,
       "taper_ratio": 0.088,
@@ -75,75 +95,104 @@
       "mac_m": 8.2,
       "mac_y_m": 2.39,
       "apex_x_m": {
+        "symbol": "x_apex",
         "value": 5.91,
-        "confidence": "estimate",
-        "source": "Measured off the FlightGear model: where the extended leading edges meet the centreline. Span, area and sweep fix the shape of the planform but not where it sits along x."
+        "source": "Measured off the FlightGear model: where the extended leading edges meet the centreline. Span, area and sweep fix the shape of the planform but not where it sits along x.",
+        "class": "C",
+        "provenance": "inferred",
+        "recorded": "2026-12-09"
       },
       "mac_le_x_m": 7.92,
-      "confidence": "derived"
+      "provenance": "derived",
+      "class": "C (inherits apex_x_m, class C, for x positions; the shape-only values inherit B from span, area and sweeps)"
     }
   },
   "tail": {
     "type": "two all-moving V-tails ('ruddervators'); pitch = opposite deflection, yaw = same deflection",
     "cant_from_vertical_deg": {
+      "symbol": "Gamma_t",
       "value": 50,
-      "confidence": "published",
       "source": "Wikipedia design section",
-      "fgfs_model_measured": 47.6
+      "fgfs_model_measured": 47.6,
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "area_each_m2": {
       "value": 7.8,
-      "confidence": "estimate",
-      "source": "measured off FlightGear model (exposed panel)"
+      "source": "measured off FlightGear model (exposed panel)",
+      "class": "C",
+      "provenance": "inferred",
+      "recorded": "2026-12-09"
     },
     "root_chord_m": {
       "value": 4.0,
-      "confidence": "estimate"
+      "class": "C",
+      "provenance": "inferred",
+      "recorded": "2026-12-09"
     },
     "tip_chord_m": {
       "value": 0.8,
-      "confidence": "estimate"
+      "class": "C",
+      "provenance": "inferred",
+      "recorded": "2026-12-09"
     },
     "panel_span_m": {
       "value": 3.24,
-      "confidence": "estimate"
+      "class": "C",
+      "provenance": "inferred",
+      "recorded": "2026-12-09"
     },
     "root_le_x_m": {
       "value": 16.3,
-      "confidence": "estimate"
+      "class": "C",
+      "provenance": "inferred",
+      "recorded": "2026-12-09"
     },
     "root_y_m": {
       "value": 2.6,
-      "confidence": "estimate"
+      "class": "C",
+      "provenance": "inferred",
+      "recorded": "2026-12-09"
     }
   },
   "mass": {
     "empty_lb": {
       "value": 29000,
       "kg": 13154,
-      "confidence": "secondary",
-      "note": "contractor figure WITHOUT engines - not a true empty weight"
+      "note": "contractor figure WITHOUT engines - not a true empty weight",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "combat_lb": {
       "value": 51320,
       "kg": 23280,
-      "confidence": "secondary",
-      "source": "Wikipedia"
+      "source": "Wikipedia",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "max_takeoff_lb": {
       "value": 64000,
       "kg": 29030,
-      "confidence": "secondary",
-      "source": "FAS, Wikipedia (estimate, not certified)"
+      "source": "FAS, Wikipedia (estimate, not certified)",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "internal_fuel": {
       "value": "not published",
-      "confidence": "unknown"
+      "class": "D",
+      "provenance": "assumed",
+      "recorded": "2026-12-09"
     },
     "inertia": {
       "value": "not published",
       "note": "estimate with radius-of-gyration method in the sim stage",
-      "confidence": "unknown"
+      "class": "D",
+      "provenance": "assumed",
+      "recorded": "2026-12-09"
     }
   },
   "propulsion": {
@@ -154,14 +203,18 @@
       "value": 35000,
       "alt": 30000,
       "kN": 156,
-      "confidence": "secondary",
-      "source": "NMUSAF fact sheet gives ~35,000 lb for the YF119; Wikipedia gives 30,000 or 35,000"
+      "source": "NMUSAF fact sheet gives ~35,000 lb for the YF119; Wikipedia gives 30,000 or 35,000",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "thrust_dry_lbf_each": {
       "value": 23500,
       "kN": 105,
-      "confidence": "secondary",
-      "note": "listed for YF120 only"
+      "note": "listed for YF120 only",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "intakes": "fixed geometry, trapezoidal, under wing; porous boundary-layer bleed panels; S-ducts hide compressor faces",
     "nozzles": "2D single-expansion ramp nozzles (SERN) exhausting into troughs in the aft deck, Lamilloy-tiled; no thrust vectoring"
@@ -169,46 +222,67 @@
   "performance": {
     "max_mach": {
       "value": "~2 (design 2.2)",
-      "confidence": "secondary",
-      "source": "NMUSAF 'approx Mach 2'; Wikipedia 2.2"
+      "source": "NMUSAF 'approx Mach 2'; Wikipedia 2.2",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "max_mach_flown_PAV1": {
       "value": 1.8,
-      "confidence": "published",
-      "source": "AFMC History Office (Landis 2021) - flutter surge, 30 Nov 1990"
+      "source": "AFMC History Office (Landis 2021) - flutter surge, 30 Nov 1990",
+      "class": "A",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "supercruise_mach": {
       "PAV-1_tested": 1.5,
       "PAV-2_quoted": 1.72,
-      "confidence": "PAV-1 published; PAV-2 secondary",
-      "note": "AFMC says PAV-2's max supercruise was never released but was 'significantly faster'"
+      "note": "AFMC says PAV-2's max supercruise was never released but was 'significantly faster'",
+      "class": {
+        "PAV-1_tested": "A",
+        "PAV-2_quoted": "B"
+      },
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "service_ceiling_ft": {
       "value": 65000,
-      "confidence": "secondary"
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "ferry_range_nmi": {
       "value": 2400,
-      "confidence": "secondary"
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "g_limit_tested": {
       "value": 7.1,
-      "confidence": "secondary"
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "trimmed_aoa_deg": {
       "value": 60,
-      "confidence": "secondary",
-      "source": "Paul Metz, quoted on Wikipedia"
+      "source": "Paul Metz, quoted on Wikipedia",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     },
     "approach": {
       "value": "not published",
       "fgfs_guess": "165 kt at 9 deg AoA",
-      "confidence": "estimate"
+      "class": "D",
+      "provenance": "assumed",
+      "recorded": "2026-12-09"
     },
     "combat_range_nmi": {
       "value": "700-800",
-      "confidence": "secondary",
-      "source": "Wikipedia 700-800; FAS and Western Museum of Flight give 750-800 nmi range"
+      "source": "Wikipedia 700-800; FAS and Western Museum of Flight give 750-800 nmi range",
+      "class": "B",
+      "provenance": "published",
+      "recorded": "2026-12-09"
     }
   },
   "flight_controls": "fly-by-wire with relaxed static stability (unstable in pitch, so the flight control computer keeps it flyable)",

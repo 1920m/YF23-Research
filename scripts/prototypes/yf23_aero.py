@@ -69,7 +69,7 @@ nacelles = [body(f"Nacelle {s}", [
     (7.5, 0.4, 0.4, -0.2), (9.0, 1.3, 1.3, 0.0), (11.5, 1.4, 1.35, 0.15),
     (15.5, 1.3, 0.9, 0.2), (19.5, 1.1, 0.35, 0.2)], y0=s * 1.75) for s in (-1, 1)]
 
-S_ref = spec["dimensions"]["wing_area_m2"]["value"]
+S_ref = spec["dimensions"]["wing_area_ft2"]["value"] * 0.3048**2  # 950 ft2, exact conversion
 c_ref = W["mac_m"]
 x_cg_guess = W["mac_le_x_m"] + 0.25 * c_ref  # placeholder; real CG not published
 airplane = asb.Airplane(name="YF-23 (study model)", xyz_ref=[x_cg_guess, 0, 0],
