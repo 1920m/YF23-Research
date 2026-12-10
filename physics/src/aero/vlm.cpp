@@ -84,9 +84,12 @@ Surface elliptic_surface(double span, double c0, int nc, int ns) {
     return Surface::from_sections("elliptic", sec, nc, Spacing::uniform);
 }
 
-VortexLattice::VortexLattice(std::vector<Surface> surfaces, Vector3d wake_dir_G)
-    : surfaces_(std::move(surfaces)), wake_(wake_dir_G.normalized()) {
+VortexLattice::VortexLattice(std::vector<Surface> surfaces, Vector3d wake_dir_G, double mach)
+    : surfaces_(std::move(surfaces)), wake_(wake_dir_G.normalized()), mach_(mach) {
     if (surfaces_.empty()) throw std::invalid_argument("VortexLattice: no surfaces");
+    if (!(mach >= 0.0 && mach < 1.0))
+        throw std::invalid_argument("VortexLattice: subsonic linear theory needs 0 <= Mach < 1");
+    beta_ = std::sqrt(1.0 - mach * mach);
     for (const auto& s : surfaces_) {
         offset_.push_back(static_cast<int>(cp_.size()));
         const int nc = s.nc(), ns = s.ns();
@@ -108,6 +111,12 @@ VortexLattice::VortexLattice(std::vector<Surface> surfaces, Vector3d wake_dir_G)
                 rings_.push_back({{R(i, j), R(i, j + 1), R(i + 1, j + 1), R(i + 1, j)}, i == nc - 1});
             }
         }
+    }
+    if (mach_ > 0.0) {  // Goethert space: x -> x / beta
+        auto stretch = [this](const Vector3d& p) { return Vector3d(p.x() / beta_, p.y(), p.z()); };
+        for (const Ring& r : rings_)
+            rings_pg_.push_back({{stretch(r.c[0]), stretch(r.c[1]), stretch(r.c[2]), stretch(r.c[3])}, r.trailing_edge});
+        wake_pg_ = stretch(wake_).normalized();
     }
     const int N = panel_count();
     Eigen::MatrixXd A(N, N);
@@ -145,15 +154,21 @@ VortexLattice::VortexLattice(std::vector<Surface> surfaces, Vector3d wake_dir_G)
     }
 }
 
-Vector3d VortexLattice::ring_velocity(int m, const Vector3d& P) const {
-    const Ring& r = rings_[static_cast<size_t>(m)];
+Vector3d VortexLattice::ring_velocity_incompressible(const Ring& r, const Vector3d& wake, const Vector3d& P) {
     Vector3d v = segment_velocity(P, r.c[0], r.c[1]) + segment_velocity(P, r.c[1], r.c[2]) +
                  segment_velocity(P, r.c[3], r.c[0]);
     if (r.trailing_edge)  // back edge replaced by the wake: legs from c[2] and into c[3] at infinity
-        v += semi_infinite_velocity(P, r.c[2], wake_) - semi_infinite_velocity(P, r.c[3], wake_);
+        v += semi_infinite_velocity(P, r.c[2], wake) - semi_infinite_velocity(P, r.c[3], wake);
     else
         v += segment_velocity(P, r.c[2], r.c[3]);
     return v;
+}
+
+Vector3d VortexLattice::ring_velocity(int m, const Vector3d& P) const {
+    if (mach_ == 0.0) return ring_velocity_incompressible(rings_[static_cast<size_t>(m)], wake_, P);
+    const Vector3d v = ring_velocity_incompressible(rings_pg_[static_cast<size_t>(m)], wake_pg_,
+                                                    Vector3d(P.x() / beta_, P.y(), P.z()));
+    return Vector3d(v.x() / beta_, v.y(), v.z());  // u = u'/beta, v = v', w = w'
 }
 
 Vector3d VortexLattice::onset_G(const Flow& f, const Reference& ref, const Vector3d& P) const {

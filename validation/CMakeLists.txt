@@ -28,3 +28,6 @@ target_link_libraries(gate1_table_check PRIVATE yf23_physics nlohmann_json::nloh
 
 add_executable(gate4_lifting_report gate4_panel/lifting_report.cpp)
 target_link_libraries(gate4_lifting_report PRIVATE yf23_physics nlohmann_json::nlohmann_json)
+
+add_executable(gate5_compressible_report gate5_compressible/compressible_report.cpp)
+target_link_libraries(gate5_compressible_report PRIVATE yf23_physics nlohmann_json::nlohmann_json)

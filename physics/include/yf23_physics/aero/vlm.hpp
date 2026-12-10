@@ -8,8 +8,13 @@
 //  - Boundary condition (V_onset + v_induced) . n = 0 at every control point -> dense system A Gamma = -V . n.
 //  - Forces: Kutta-Joukowski, dF = rho (V_onset + v_induced) x (Gamma_net l), on every bound segment (spanwise and
 //    chordwise); induced drag also from the Trefftz plane.
-// Model limits (REGISTER R-026): inviscid, incompressible (Gate 5 adds compressibility), thin surface (no
-// thickness), attached flow with a fixed planar wake; vortex lift only through the Polhamus analogy below.
+// Model limits (REGISTER R-026): inviscid, thin surface (no thickness), attached flow with a fixed planar wake;
+// vortex lift only through the Polhamus analogy below. Subsonic compressibility (Gate 5) by the Prandtl-Glauert-
+// Goethert transformation: linear theory, so only while the local flow stays subsonic (M below critical).
+//  - Compressible linear potential: beta^2 phi_xx + phi_yy + phi_zz = 0, beta = sqrt(1 - M^2), x along the free
+//    stream (taken as +x_G: small incidence and sideslip). phi(x, y, z) = phi'(x/beta, y, z) with phi' harmonic
+//    (audit), so a vortex segment's velocity is the incompressible one evaluated with every x coordinate divided by
+//    beta, followed by u = u'/beta, v = v', w = w'. Same circulation, same Kutta-Joukowski force rho V x Gamma l.
 #include <yf23_physics/geometry/planform.hpp>
 
 #include <Eigen/Core>
@@ -93,11 +98,13 @@ struct Result {
 class VortexLattice {
 public:
     // Builds the geometry and factorises the influence matrix once (it depends only on geometry and wake).
-    explicit VortexLattice(std::vector<Surface> surfaces, Vector3d wake_dir_G = Vector3d::UnitX());
+    // mach in [0, 1): free-stream Mach number for the Prandtl-Glauert-Goethert kernel (0 = incompressible).
+    explicit VortexLattice(std::vector<Surface> surfaces, Vector3d wake_dir_G = Vector3d::UnitX(), double mach = 0.0);
 
     Result solve(const Flow& flow, const Reference& ref) const;
 
     int panel_count() const { return static_cast<int>(cp_.size()); }
+    double mach() const { return mach_; }
     const std::vector<Vector3d>& control_points() const { return cp_; }
     const std::vector<Vector3d>& normals() const { return n_; }
     const std::vector<double>& areas() const { return area_; }
@@ -121,9 +128,13 @@ private:
         int panel;
     };
     Vector3d onset_G(const Flow& flow, const Reference& ref, const Vector3d& P) const;
+    static Vector3d ring_velocity_incompressible(const Ring& r, const Vector3d& wake, const Vector3d& P);
 
     std::vector<Surface> surfaces_;
     Vector3d wake_;
+    double mach_ = 0.0, beta_ = 1.0;
+    std::vector<Ring> rings_pg_;  // rings with x / beta (Goethert space), used when mach > 0
+    Vector3d wake_pg_;
     std::vector<Ring> rings_;
     std::vector<Vector3d> cp_, n_;
     std::vector<double> area_;

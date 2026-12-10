@@ -9,7 +9,9 @@ find_package(Eigen3 CONFIG REQUIRED)
 find_path(TINYGLTF_INCLUDE_DIR tiny_gltf.h REQUIRED)   # header-only, no CMake config in vcpkg
 
 add_library(yf23_physics STATIC
+    src/aero/gasdynamics.cpp
     src/aero/panel.cpp
+    src/aero/supersonic2d.cpp
     src/aero/vlm.cpp
     src/atmo/ussa1976.cpp
     src/core/elliptic.cpp
@@ -30,6 +32,7 @@ if(YF23_BUILD_TESTS)
     find_package(Catch2 3 CONFIG REQUIRED)
     add_executable(yf23_physics_tests
         tests/test_atmosphere.cpp
+        tests/test_compressible.cpp
         tests/test_mesh_frames.cpp
         tests/test_numerics.cpp
         tests/test_panel.cpp
