@@ -12,6 +12,7 @@ add_library(yf23_physics STATIC
     src/aero/gasdynamics.cpp
     src/aero/panel.cpp
     src/aero/supersonic2d.cpp
+    src/aero/supersonic_wing.cpp
     src/aero/vlm.cpp
     src/atmo/ussa1976.cpp
     src/core/elliptic.cpp
@@ -39,6 +40,7 @@ if(YF23_BUILD_TESTS)
         tests/test_planform.cpp
         tests/test_rigid_body.cpp
         tests/test_specs.cpp
+        tests/test_supersonic_wing.cpp
         tests/test_vlm.cpp
     )
     target_link_libraries(yf23_physics_tests PRIVATE yf23_physics Catch2::Catch2WithMain)

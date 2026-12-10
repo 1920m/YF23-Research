@@ -31,3 +31,6 @@ target_link_libraries(gate4_lifting_report PRIVATE yf23_physics nlohmann_json::n
 
 add_executable(gate5_compressible_report gate5_compressible/compressible_report.cpp)
 target_link_libraries(gate5_compressible_report PRIVATE yf23_physics nlohmann_json::nlohmann_json)
+
+add_executable(gate5_supersonic_wing_report gate5_compressible/supersonic_wing_report.cpp)
+target_link_libraries(gate5_supersonic_wing_report PRIVATE yf23_physics nlohmann_json::nlohmann_json)
