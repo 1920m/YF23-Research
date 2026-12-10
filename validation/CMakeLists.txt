@@ -25,3 +25,6 @@ target_link_libraries(gate3_polhamus_validation PRIVATE yf23_physics nlohmann_js
 
 add_executable(gate1_table_check gate1_atmosphere/table_check.cpp)
 target_link_libraries(gate1_table_check PRIVATE yf23_physics nlohmann_json::nlohmann_json)
+
+add_executable(gate4_lifting_report gate4_panel/lifting_report.cpp)
+target_link_libraries(gate4_lifting_report PRIVATE yf23_physics nlohmann_json::nlohmann_json)

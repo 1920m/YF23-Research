@@ -1,10 +1,13 @@
 #include <yf23_physics/aero/panel.hpp>
+#include <yf23_physics/aero/vlm.hpp>  // trefftz()
 
 #include <Eigen/QR>
 
+#include <algorithm>
 #include <cmath>
 #include <map>
 #include <numbers>
+#include <set>
 #include <stdexcept>
 #include <utility>
 
@@ -43,6 +46,68 @@ Influence polygon_influence(const Vector3d& P, const Vector3d* v, int nv, const 
     return {omega, src - z * omega};
 }
 
+double naca00_half_thickness(double x, double t) {
+    if (!(x >= 0.0 && x <= 1.0) || !(t > 0.0)) throw std::invalid_argument("naca00_half_thickness: bad input");
+    return 5.0 * t * (0.2969 * std::sqrt(x) + x * (-0.1260 + x * (-0.3516 + x * (0.2843 - 0.1036 * x))));
+}
+
+Mesh Mesh::wing(const WingSpec& w, int nc, int ns, int n_cap) {
+    if (!(w.span > 0 && w.root_chord > 0 && w.tip_chord > 0 && w.t_over_c > 0 && w.t_over_c < 0.5) || nc < 2 || ns < 2 ||
+        ns % 2 != 0)
+        throw std::invalid_argument("Mesh::wing: bad input (n_span must be even: the root kink is a station)");
+    // Section loop at station j: vertex m = 0 trailing edge, 1..nc-1 lower surface (chord station k = nc - m),
+    // nc leading edge, nc+1..2nc-1 upper surface (k = m - nc). Chord stations xi_k = (1 - cos(pi k/nc))/2.
+    const int L = 2 * nc;
+    Mesh m;
+    for (int j = 0; j <= ns; ++j) {
+        double y = -0.5 * w.span * std::cos(kPi * j / ns);
+        if (2 * j == ns) y = 0.0;
+        const double ay = std::abs(y), c = w.root_chord + (w.tip_chord - w.root_chord) * ay / (0.5 * w.span);
+        const double xle = ay * w.tan_le_sweep;
+        for (int v = 0; v < L; ++v) {
+            const int k = v == 0 ? nc : (v < nc ? nc - v : v - nc);
+            const double xi = 0.5 * (1.0 - std::cos(kPi * k / nc));
+            const double zt = (k == 0 || k == nc) ? 0.0 : c * naca00_half_thickness(xi, w.t_over_c);
+            m.vertices.emplace_back(xle + c * xi, y, v > nc ? zt : -zt);
+        }
+    }
+    auto vid = [&](int j, int v) { return j * L + ((v % L) + L) % L; };
+    // Side panels (j, v) -> (j, v+1) -> (j+1, v+1) -> (j+1, v): normal = (loop tangent) x (+y) points out.
+    for (int j = 0; j < ns; ++j)
+        for (int v = 0; v < L; ++v) m.panels.push_back({vid(j, v), vid(j, v + 1), vid(j + 1, v + 1), vid(j + 1, v)});
+    // Flat tip caps: n_cap rows between the lower (row 0) and upper (row n_cap) point of each chord station k, rows
+    // clustered towards both tip edges (where the flow turns round a sharp 90-degree edge); triangles at LE and TE.
+    if (n_cap <= 0) n_cap = std::max(1, nc / 8);
+    auto lower = [&](int j, int k) { return vid(j, k == 0 ? nc : (k == nc ? 0 : nc - k)); };
+    auto upper = [&](int j, int k) { return vid(j, k == 0 ? nc : (k == nc ? 0 : nc + k)); };
+    for (int side = 0; side < 2; ++side) {
+        const int j = side == 0 ? 0 : ns;  // left tip (normal -y), right tip (+y)
+        const int first = static_cast<int>(m.vertices.size());  // interior cap vertices, (k = 1..nc-1) x (r = 1..n_cap-1)
+        for (int k = 1; k < nc; ++k) {
+            const Vector3d lo = m.vertices[static_cast<size_t>(lower(j, k))], up = m.vertices[static_cast<size_t>(upper(j, k))];
+            for (int r = 1; r < n_cap; ++r) m.vertices.push_back(lo + 0.5 * (1.0 - std::cos(kPi * r / n_cap)) * (up - lo));
+        }
+        auto cap = [&](int k, int r) {
+            if (k == 0 || k == nc || r == 0) return lower(j, k);
+            if (r == n_cap) return upper(j, k);
+            return first + (k - 1) * (n_cap - 1) + (r - 1);
+        };
+        for (int k = 0; k < nc; ++k)
+            for (int r = 0; r < n_cap; ++r) {
+                std::array<int, 4> q = {cap(k, r), cap(k, r + 1), cap(k + 1, r + 1), cap(k + 1, r)};  // CCW about +y
+                if (side == 0) q = {q[0], q[3], q[2], q[1]};
+                // drop the repeated vertex at the leading edge (k = 0) or trailing edge (k + 1 = nc): a triangle
+                std::array<int, 4> p = {-1, -1, -1, -1};
+                int n = 0;
+                for (const int v : q)
+                    if (std::find(p.begin(), p.begin() + n, v) == p.begin() + n) p[static_cast<size_t>(n++)] = v;
+                m.panels.push_back(p);
+            }
+    }
+    for (int j = 0; j < ns; ++j) m.wake.push_back({j * L + L - 1, j * L, vid(j, 0), vid(j + 1, 0)});
+    return m;
+}
+
 Mesh Mesh::spheroid(double a, double b, int nt, int np) {
     if (!(a > 0 && b > 0) || nt < 2 || np < 3) throw std::invalid_argument("Mesh::spheroid: bad input");
     // point(theta, phi) = (a cos theta, b sin theta cos phi, b sin theta sin phi): theta = 0 at +x.
@@ -72,7 +137,7 @@ Mesh Mesh::spheroid(double a, double b, int nt, int np) {
     return m;
 }
 
-PanelMethod::PanelMethod(Mesh mesh) : mesh_(std::move(mesh)) {
+PanelMethod::PanelMethod(Mesh mesh, Vector3d wake_dir, double wake_length) : mesh_(std::move(mesh)) {
     const int N = static_cast<int>(mesh_.panels.size());
     if (N < 4) throw std::invalid_argument("PanelMethod: need at least 4 panels");
     const int NV = static_cast<int>(mesh_.vertices.size());
@@ -124,10 +189,25 @@ PanelMethod::PanelMethod(Mesh mesh) : mesh_(std::move(mesh)) {
             edges[{std::min(a, b), std::max(a, b)}].push_back({i, a < b});
         }
     }
+    // Trailing edges: mu jumps across them (by mu_wake), so they are not used for the surface gradient.
+    std::set<std::pair<int, int>> te_edges;
+    for (const auto& w : mesh_.wake) {
+        if (w.upper < 0 || w.upper >= N || w.lower < 0 || w.lower >= N || w.v0 < 0 || w.v0 >= NV || w.v1 < 0 ||
+            w.v1 >= NV || w.v0 == w.v1)
+            throw std::invalid_argument("PanelMethod: wake strip index out of range");
+        const std::pair<int, int> e{std::min(w.v0, w.v1), std::max(w.v0, w.v1)};
+        const auto it = edges.find(e);
+        if (it == edges.end() || it->second.size() != 2 ||
+            !((it->second[0].first == w.upper && it->second[1].first == w.lower) ||
+              (it->second[0].first == w.lower && it->second[1].first == w.upper)))
+            throw std::invalid_argument("PanelMethod: wake strip edge is not shared by its upper and lower panels");
+        te_edges.insert(e);
+    }
     neighbours_.resize(static_cast<size_t>(N));
     for (const auto& [e, ps] : edges) {
         if (ps.size() != 2) throw std::invalid_argument("PanelMethod: mesh is not closed (edge not shared by 2 panels)");
         if (ps[0].second == ps[1].second) throw std::invalid_argument("PanelMethod: inconsistent panel orientation");
+        if (te_edges.count(e)) continue;
         neighbours_[static_cast<size_t>(ps[0].first)].push_back(ps[1].first);
         neighbours_[static_cast<size_t>(ps[1].first)].push_back(ps[0].first);
     }
@@ -161,6 +241,37 @@ PanelMethod::PanelMethod(Mesh mesh) : mesh_(std::move(mesh)) {
             S_(i, j) = inv4pi * f.source;
         }
     }
+
+    // Wake (Kutta condition): strip k is a flat panel from its trailing edge along wake_dir, normal towards the upper
+    // panel, strength mu_w = mu_upper - mu_lower: its influence W_ik is added to column upper and subtracted from lower.
+    if (!mesh_.wake.empty()) {
+        if (!(wake_dir.norm() > 0.0)) throw std::invalid_argument("PanelMethod: zero wake direction");
+        wake_dir_ = wake_dir.normalized();
+        if (!(wake_length > 0.0)) {  // default: 1000 x the body size (far end's starting vortex ~ 1e-6 effect)
+            Vector3d lo = mesh_.vertices[0], hi = lo;
+            for (const auto& v : mesh_.vertices) lo = lo.cwiseMin(v), hi = hi.cwiseMax(v);
+            wake_length = 1000.0 * (hi - lo).norm();
+        }
+        wake_length_ = wake_length;
+        for (const auto& w : mesh_.wake) {
+            const Vector3d a = mesh_.vertices[static_cast<size_t>(w.v0)], b = mesh_.vertices[static_cast<size_t>(w.v1)];
+            const Vector3d dl = wake_length_ * wake_dir_;
+            Vector3d n = (b - a).cross(wake_dir_);
+            if (!(n.norm() > 0.0)) throw std::invalid_argument("PanelMethod: trailing edge parallel to the wake");
+            n.normalize();
+            std::array<Vector3d, 4> q = {a, b, Vector3d(b + dl), Vector3d(a + dl)};  // CCW about n
+            if (n.dot(normal_[static_cast<size_t>(w.upper)] - normal_[static_cast<size_t>(w.lower)]) < 0.0) {
+                n = -n;
+                q = {a, Vector3d(a + dl), Vector3d(b + dl), b};
+            }
+            for (int i = 0; i < N; ++i) {
+                const double W = inv4pi * polygon_influence(centroid_[static_cast<size_t>(i)], q.data(), 4, n).omega;
+                D_(i, w.upper) += W;
+                D_(i, w.lower) -= W;
+            }
+            wake_up_.push_back(n);
+        }
+    }
     lu_.compute(D_);
 }
 
@@ -182,6 +293,29 @@ Solution PanelMethod::solve(const Vector3d& V) const {
         s.velocity.push_back(vel);
         s.cp.push_back(1.0 - vel.squaredNorm() / V2);
         s.force_over_q -= s.cp.back() * area_[static_cast<size_t>(i)] * n;
+    }
+    const int K = static_cast<int>(mesh_.wake.size());
+    s.mu_wake.resize(K);
+    if (K > 0) {
+        // Trefftz plane normal to the wake: basis e1 (spanwise, from y) and e2 = wake x e1 ("up"). A doublet sheet of
+        // strength mu with normal n is a vortex ring of circulation mu turning clockwise about n, so a strip whose
+        // normal points along +e2 sheds -mu at its smaller-e1 edge and +mu at the other, the convention of trefftz().
+        const Vector3d e1 = (Vector3d::UnitY() - Vector3d::UnitY().dot(wake_dir_) * wake_dir_).normalized();
+        const Vector3d e2 = wake_dir_.cross(e1);
+        std::vector<TrefftzStrip> strips;
+        for (int k = 0; k < K; ++k) {
+            const auto& w = mesh_.wake[static_cast<size_t>(k)];
+            s.mu_wake(k) = s.mu(w.upper) - s.mu(w.lower);
+            const Vector3d a = mesh_.vertices[static_cast<size_t>(w.v0)], b = mesh_.vertices[static_cast<size_t>(w.v1)];
+            Eigen::Vector2d pa(a.dot(e1), a.dot(e2)), pb(b.dot(e1), b.dot(e2));
+            if (pa.x() > pb.x()) std::swap(pa, pb);
+            const double sgn = wake_up_[static_cast<size_t>(k)].dot(e2) >= 0.0 ? 1.0 : -1.0;
+            strips.push_back({pa, pb, sgn * s.mu_wake(k)});
+        }
+        const TrefftzResult t = trefftz(strips);
+        const double Vn = std::sqrt(V2);
+        s.trefftz_lift_over_q = 2.0 * t.lift_over_rhoV / Vn;
+        s.trefftz_drag_over_q = 2.0 * t.drag_over_rho / V2;
     }
     return s;
 }

@@ -185,5 +185,26 @@ ee = sp.symbols("e", positive=True)
 alpha_sym = 2 * (1 - ee**2) / ee**3 * (sp.atanh(ee) - ee)
 check("spheroid -> sphere: alpha0 -> 2/3, k -> 1/2", sp.limit(alpha_sym, ee, 0) - sp.Rational(2, 3))
 
+# --- Part 2: lifting wing ---
+# NACA 00tt with the closed-trailing-edge coefficient: z_t(1) = 0, and the exact section area (mesh volume test).
+xs_, tt = sp.symbols("x t", positive=True)
+zt = 5 * tt * (sp.Rational(2969, 10000) * sp.sqrt(xs_) - sp.Rational(1260, 10000) * xs_ - sp.Rational(3516, 10000) * xs_**2
+               + sp.Rational(2843, 10000) * xs_**3 - sp.Rational(1036, 10000) * xs_**4)
+check("NACA 00tt: closed trailing edge, z_t(1) = 0", zt.subs(xs_, 1))
+check("NACA 00tt: section area = 40853/60000 t c^2 (= 0.680883 t c^2)", sp.integrate(2 * zt, (xs_, 0, 1)) - sp.Rational(40853, 60000) * tt)
+# Wake sign: a doublet sheet mu with normal n equals a vortex ring of circulation mu turning CLOCKWISE about n.
+# On the axis of a disk (normal +z): doublet w = d/dz [mu Omega / 4 pi], Omega = 2 pi (1 - z / sqrt(z^2 + R^2));
+# Biot-Savart for a ring turning counter-clockwise about +z with circulation G gives w = G R^2 / (2 (z^2 + R^2)^3/2).
+zz, RR, mu_, GG, ph = sp.symbols("z R mu G phi", positive=True)
+w_doublet = sp.diff(mu_ * 2 * sp.pi * (1 - zz / sp.sqrt(zz**2 + RR**2)) / (4 * sp.pi), zz)
+dl = sp.Matrix([-RR * sp.sin(ph), RR * sp.cos(ph), 0])
+rr = sp.Matrix([0, 0, zz]) - sp.Matrix([RR * sp.cos(ph), RR * sp.sin(ph), 0])
+w_ring = GG / (4 * sp.pi) * sp.integrate(sp.simplify(dl.cross(rr)[2] / (RR**2 + zz**2) ** sp.Rational(3, 2)), (ph, 0, 2 * sp.pi))
+check("doublet sheet mu = vortex ring of circulation -mu counter-clockwise (i.e. +mu clockwise) about its normal",
+      w_doublet - w_ring.subs(GG, -mu_))
+# So a wake strip (normal up, strength mu_w = mu_upper - mu_lower) carries +mu_w along +y on its trailing-edge side:
+# Kutta-Joukowski rho V x Gamma = rho U mu_w (x_hat x y_hat) = up, i.e. lift > 0 for mu_w > 0, and it sheds -mu_w at its
+# smaller-y edge and +mu_w at the other (the trefftz() convention).
+
 print(f"\n{len(fails)} failure(s)" if fails else "\nall checks passed")
 sys.exit(1 if fails else 0)

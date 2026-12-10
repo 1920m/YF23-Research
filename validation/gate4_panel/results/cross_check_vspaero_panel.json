@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "git_commit": "faf8927a97eef878820eaaa921aeaab5bc78d761",
+    "git_dirty": true,
+    "os": "Windows-10-10.0.26300-SP0",
+    "dependencies": {
+      "python": "3.11.1",
+      "openvsp": "OpenVSP 3.57.1"
+    },
+    "method": "VSPAERO panel (thick) mode, AR 6 rectangle, NACA 0012, Mach -> 0, fixed wake, CLi at 1 deg; 3x3 sweep plus spanwise refinement to SectTess_U 129",
+    "evidence": "consistency band (code vs code), weaker than cross-verification; not validation",
+    "units": "SI",
+    "created_utc": "2026-12-10T13:43:15Z"
+  },
+  "vspaero": [
+    {
+      "tess_w": 17,
+      "sect_tess_u": 9,
+      "tris": 624,
+      "CL_alpha": 4.602327505415475,
+      "e": 0.6508112219510088
+    },
+    {
+      "tess_w": 17,
+      "sect_tess_u": 17,
+      "tris": 1136,
+      "CL_alpha": 4.464090562408805,
+      "e": -0.08016745209792184
+    },
+    {
+      "tess_w": 17,
+      "sect_tess_u": 33,
+      "tris": 2160,
+      "CL_alpha": 4.418974142170167,
+      "e": 1.0810210349720693
+    },
+    {
+      "tess_w": 33,
+      "sect_tess_u": 9,
+      "tris": 1264,
+      "CL_alpha": 4.604584369025748,
+      "e": 0.7957954120605375
+    },
+    {
+      "tess_w": 33,
+      "sect_tess_u": 17,
+      "tris": 2288,
+      "CL_alpha": 4.5170410512322725,
+      "e": 0.6761903485349073
+    },
+    {
+      "tess_w": 33,
+      "sect_tess_u": 33,
+      "tris": 4336,
+      "CL_alpha": 4.4701366196318695,
+      "e": 0.6760078318421365
+    },
+    {
+      "tess_w": 65,
+      "sect_tess_u": 9,
+      "tris": 2544,
+      "CL_alpha": 4.569161570042605,
+      "e": 0.9131674789664004
+    },
+    {
+      "tess_w": 65,
+      "sect_tess_u": 17,
+      "tris": 4592,
+      "CL_alpha": 4.480600100336163,
+      "e": 1.0341327067264852
+    },
+    {
+      "tess_w": 65,
+      "sect_tess_u": 33,
+      "tris": 8688,
+      "CL_alpha": 4.462895199575893,
+      "e": 1.004583851380709
+    },
+    {
+      "tess_w": 33,
+      "sect_tess_u": 65,
+      "tris": 8432,
+      "CL_alpha": 4.402584873731578,
+      "e": 0.6909717875457448
+    },
+    {
+      "tess_w": 33,
+      "sect_tess_u": 129,
+      "tris": 16624,
+      "CL_alpha": 4.30826846316005,
+      "e": 0.17813341053631462
+    }
+  ],
+  "comparison": {
+    "vspaero_band": [
+      4.30826846316005,
+      4.604584369025748
+    ],
+    "asymptotic_checks": {
+      "spanwise at Tess_W 17": {
+        "asymptotic": true,
+        "increments": [
+          -0.13823694300666922,
+          -0.04511642023863871
+        ]
+      },
+      "spanwise at Tess_W 33": {
+        "asymptotic": false,
+        "increments": [
+          -0.08754331779347524,
+          -0.04690443160040303,
+          -0.06755174590029167,
+          -0.09431641057152795
+        ]
+      },
+      "spanwise at Tess_W 65": {
+        "asymptotic": true,
+        "increments": [
+          -0.08856146970644208,
+          -0.017704900760270093
+        ]
+      },
+      "chordwise at SectTess_U 9": {
+        "asymptotic": false,
+        "increments": [
+          0.0022568636102731077,
+          -0.03542279898314238
+        ]
+      },
+      "chordwise at SectTess_U 17": {
+        "asymptotic": false,
+        "increments": [
+          0.05295048882346709,
+          -0.036440950896109214
+        ]
+      },
+      "chordwise at SectTess_U 33": {
+        "asymptotic": false,
+        "increments": [
+          0.05116247746170277,
+          -0.007241420055976278
+        ]
+      }
+    },
+    "first_criterion": {
+      "criterion": "Richardson on the diagonal ladder if monotone; |ours - vspaero| <= U_ours + U_vspaero",
+      "vspaero_extrapolated": 4.368748875686708,
+      "order": 0.6554658093137594,
+      "result": "FAIL (both CLa_T and CLa_p)",
+      "replaced_because": "VSPAERO is not in the asymptotic range: chordwise increments change sign at every spanwise level, spanwise increments grow (-0.088, -0.047, -0.068, -0.094 at Tess_W 33), so the diagonal extrapolation has no error bound"
+    },
+    "CLa_T": {
+      "ours": 4.5596210498495475,
+      "U_ours": 0.051220941359426675,
+      "criterion": "ours (+- U) inside VSPAERO's [min, max] over 11 meshes (VSPAERO not in the asymptotic range: band check only)",
+      "pass": true
+    },
+    "CLa_p": {
+      "ours": 4.540076332412111,
+      "U_ours": 0.048481441858602814,
+      "criterion": "ours (+- U) inside VSPAERO's [min, max] over 11 meshes (VSPAERO not in the asymptotic range: band check only)",
+      "pass": true
+    }
+  },
+  "pass": true
+}
