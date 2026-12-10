@@ -1,0 +1,996 @@
+{
+ "meta": {
+  "compiler": "MSVC",
+  "compiler_version": "194435226",
+  "created_utc": "2026-12-10T12:00:11Z",
+  "criterion": "rounding model for T, rho, other altitude (|d| <= 0.5 ulp); truncation model for P (0 <= d < 1 ulp); overall pass |d| <= 1.5 ulp (altitude <= 1 m)",
+  "criterion_history": "a-priori criterion |d| <= 0.5 ulp for every column; revised after the first run showed the pressure columns are truncated (see the comment in table_check.cpp)",
+  "data_source": "U.S. Standard Atmosphere, 1976 (NOAA-S/T 76-1562, NASA-TM-X-74335), Part 4 Table I, metric units; NTRS 19770009539 PDF pages 65-83 (see data/reference/manifest.json).",
+  "git_commit": "d6f51b54805dbf8554744090203b025cb71500e3",
+  "git_dirty": true,
+  "method": "yf23_physics atmo::ussa1976 vs published Table I rows",
+  "os": "Windows",
+  "units": "SI"
+ },
+ "rows": [
+  {
+   "P_ulps": 0.6975465047025864,
+   "T_ulps": 0.0,
+   "altitude_m": -5000.0,
+   "other_altitude_m": -0.07027356869184587,
+   "page": 65,
+   "pass": true,
+   "rho_ulps": -0.34024038424007585,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.24445807925076224,
+   "T_ulps": 0.0,
+   "altitude_m": -4950.0,
+   "other_altitude_m": -0.14844485355843062,
+   "page": 65,
+   "pass": true,
+   "rho_ulps": -0.4757579609826479,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.19833767147247272,
+   "T_ulps": 0.0,
+   "altitude_m": -4900.0,
+   "other_altitude_m": -0.2258314095706737,
+   "page": 65,
+   "pass": true,
+   "rho_ulps": -0.3370992888029889,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.5578424439477203,
+   "T_ulps": -5.6843418860808015e-11,
+   "altitude_m": -4850.0,
+   "other_altitude_m": -0.3024332182267244,
+   "page": 65,
+   "pass": true,
+   "rho_ulps": 0.0751084977057559,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.3216326323922658,
+   "T_ulps": -5.6843418860808015e-11,
+   "altitude_m": -4800.0,
+   "other_altitude_m": -0.37825026102018455,
+   "page": 65,
+   "pass": true,
+   "rho_ulps": -0.23976093661559617,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.9083074094451149,
+   "T_ulps": 0.0,
+   "altitude_m": -1000.0,
+   "other_altitude_m": 0.15728795303255083,
+   "page": 67,
+   "pass": true,
+   "rho_ulps": -0.05080729690964958,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.015605040132413706,
+   "T_ulps": 0.0,
+   "altitude_m": -950.0,
+   "other_altitude_m": 0.14195349399062707,
+   "page": 67,
+   "pass": true,
+   "rho_ulps": -0.16862413166673917,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.4318342729925462,
+   "T_ulps": 0.0,
+   "altitude_m": -900.0,
+   "other_altitude_m": 0.12740524588741664,
+   "page": 67,
+   "pass": true,
+   "rho_ulps": -0.05992671177734721,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.544670025931282,
+   "T_ulps": 0.0,
+   "altitude_m": 3000.0,
+   "other_altitude_m": 0.416482759988412,
+   "page": 69,
+   "pass": true,
+   "rho_ulps": 0.14569838138189795,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.918908269431995,
+   "T_ulps": 0.0,
+   "altitude_m": 3050.0,
+   "other_altitude_m": 0.4641038409649809,
+   "page": 69,
+   "pass": true,
+   "rho_ulps": 0.00034108401658627935,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.5792023556296044,
+   "T_ulps": 0.0,
+   "altitude_m": 3100.0,
+   "other_altitude_m": -0.4874873813009799,
+   "page": 69,
+   "pass": true,
+   "rho_ulps": -0.3064214875503346,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.5165493669437637,
+   "T_ulps": -5.6843418860808015e-11,
+   "altitude_m": 3150.0,
+   "other_altitude_m": -0.4382908882121228,
+   "page": 69,
+   "pass": true,
+   "rho_ulps": 0.22039079090596655,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.7431908684395694,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 7000.0,
+   "other_altitude_m": -0.2831801990814711,
+   "page": 71,
+   "pass": true,
+   "rho_ulps": 0.06808684944736854,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.5144805682903097,
+   "T_ulps": 0.0,
+   "altitude_m": 7050.0,
+   "other_altitude_m": -0.17248456466404605,
+   "page": 71,
+   "pass": true,
+   "rho_ulps": -0.2286517880034644,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.9262555946463635,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 7100.0,
+   "other_altitude_m": -0.06099974392327567,
+   "page": 71,
+   "pass": true,
+   "rho_ulps": -0.0644436720875774,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.971363281342974,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 7150.0,
+   "other_altitude_m": 0.051274281783662445,
+   "page": 71,
+   "pass": true,
+   "rho_ulps": -0.44370520632108773,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.06397346291180384,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 11000.0,
+   "other_altitude_m": 0.06783200010795554,
+   "page": 73,
+   "pass": true,
+   "rho_ulps": -0.22240884423041504,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.9816190192850627,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 11100.0,
+   "other_altitude_m": 0.41640168265985267,
+   "page": 73,
+   "pass": true,
+   "rho_ulps": 0.4222594028158166,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.4389411104824603,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 11200.0,
+   "other_altitude_m": -0.23186584143877553,
+   "page": 73,
+   "pass": true,
+   "rho_ulps": -0.02541476228912209,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.06945457418794376,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 19000.0,
+   "other_altitude_m": -0.0398660979262786,
+   "page": 75,
+   "pass": true,
+   "rho_ulps": 0.1265347416512519,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.2133501071384103,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 19100.0,
+   "other_altitude_m": -0.43779965684370836,
+   "page": 75,
+   "pass": true,
+   "rho_ulps": -0.13015113768527486,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.047093948012388864,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 19200.0,
+   "other_altitude_m": 0.16744156983986613,
+   "page": 75,
+   "pass": true,
+   "rho_ulps": 0.3605029334358134,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.3252158454856158,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 19300.0,
+   "other_altitude_m": -0.2241422675870126,
+   "page": 75,
+   "pass": true,
+   "rho_ulps": -0.14331951206369986,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.5737999494215273,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 27000.0,
+   "other_altitude_m": 0.17013425140976324,
+   "page": 77,
+   "pass": true,
+   "rho_ulps": -0.1451224785793681,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.57581768660242,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 27100.0,
+   "other_altitude_m": 0.026659226568881422,
+   "page": 77,
+   "pass": true,
+   "rho_ulps": 0.05076337309881107,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.9437211553589009,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 27200.0,
+   "other_altitude_m": -0.11362895970887621,
+   "page": 77,
+   "pass": true,
+   "rho_ulps": 0.44206630061757735,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.3073827968469445,
+   "T_ulps": 0.0,
+   "altitude_m": 38200.0,
+   "other_altitude_m": -0.05519385253137443,
+   "page": 79,
+   "pass": true,
+   "rho_ulps": -0.15188709481112062,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.8076536697387837,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 38400.0,
+   "other_altitude_m": 0.3767939369136002,
+   "page": 79,
+   "pass": true,
+   "rho_ulps": -0.4646023413126116,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 1.0327450131253357,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 38600.0,
+   "other_altitude_m": -0.1784024034786853,
+   "page": 79,
+   "pass": true,
+   "rho_ulps": 0.45979660853040505,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.5533326190798604,
+   "T_ulps": 0.0,
+   "altitude_m": 48200.0,
+   "other_altitude_m": 0.26752704180398723,
+   "page": 79,
+   "pass": true,
+   "rho_ulps": -0.18393297188936883,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.3068145591367255,
+   "T_ulps": 0.0,
+   "altitude_m": 49000.0,
+   "other_altitude_m": -0.3581055479880888,
+   "page": 79,
+   "pass": true,
+   "rho_ulps": 0.3968603746193691,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.4212942994241686,
+   "T_ulps": 0.0,
+   "altitude_m": 49800.0,
+   "other_altitude_m": 0.22235128586180508,
+   "page": 79,
+   "pass": true,
+   "rho_ulps": 0.16476313927571082,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.7675845622445719,
+   "T_ulps": 0.0,
+   "altitude_m": 50000.0,
+   "other_altitude_m": 0.3996761573216645,
+   "page": 79,
+   "pass": true,
+   "rho_ulps": 0.44455727482486246,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.7697147136997983,
+   "T_ulps": 0.0,
+   "altitude_m": 50500.0,
+   "other_altitude_m": 0.3993704039748991,
+   "page": 79,
+   "pass": true,
+   "rho_ulps": -0.3728278129581583,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.8731186872612539,
+   "T_ulps": 0.0,
+   "altitude_m": 51000.0,
+   "other_altitude_m": -0.520374209889269,
+   "page": 79,
+   "pass": true,
+   "rho_ulps": 0.49125405519748544,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.2610596774338392,
+   "T_ulps": 0.0,
+   "altitude_m": 60000.0,
+   "other_altitude_m": -0.27794458298012614,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": 0.068014942901937,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.8275624722886564,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 60500.0,
+   "other_altitude_m": 0.33662078444467625,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": -0.3252008255294047,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.6183946463400591,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 61000.0,
+   "other_altitude_m": 0.032131753308931366,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": -0.011855221405260297,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.7761179368820369,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 61500.0,
+   "other_altitude_m": -0.1913923891406739,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": -0.23549943591082753,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.17617600866007277,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 75000.0,
+   "other_altitude_m": -0.5511723932431778,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": -0.3384440465172846,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.04102976713243889,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 76000.0,
+   "other_altitude_m": -0.36694887216435745,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": 0.4623175932625442,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.17765774254323297,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 77000.0,
+   "other_altitude_m": 0.14346012256282847,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": -0.1258042472144149,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.23499252929486125,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 78000.0,
+   "other_altitude_m": -0.019789557380136102,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": -0.41153055246043785,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.07938057806564092,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 79000.0,
+   "other_altitude_m": 0.1434580390487099,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": 0.11046887833470169,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.41042463814686125,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 79500.0,
+   "other_altitude_m": -0.15243292223021854,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": -0.07635137270009137,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.9504097684374935,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 80000.0,
+   "other_altitude_m": -0.36664103776274715,
+   "page": 81,
+   "pass": true,
+   "rho_ulps": -0.4612092078352405,
+   "table": "geopotential_pages"
+  },
+  {
+   "P_ulps": 0.15004814594249183,
+   "T_ulps": -0.41656383439203637,
+   "altitude_m": -5000.0,
+   "other_altitude_m": 0.06408674374961265,
+   "page": 66,
+   "pass": true,
+   "rho_ulps": 0.21570261228731624,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.5171188112421987,
+   "T_ulps": 0.07412840670895093,
+   "altitude_m": -4950.0,
+   "other_altitude_m": 0.1424417835778513,
+   "page": 66,
+   "pass": true,
+   "rho_ulps": -0.07152452270897669,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.2940182773909328,
+   "T_ulps": -0.4300547272464428,
+   "altitude_m": -4900.0,
+   "other_altitude_m": 0.22000841957287776,
+   "page": 66,
+   "pass": true,
+   "rho_ulps": -0.08236211060275167,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.4793779227088635,
+   "T_ulps": 0.07088664267485001,
+   "altitude_m": -4850.0,
+   "other_altitude_m": 0.296786670352958,
+   "page": 66,
+   "pass": true,
+   "rho_ulps": 0.18254672150996853,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.20229700019172014,
+   "T_ulps": -0.0770264589391445,
+   "altitude_m": -950.0,
+   "other_altitude_m": -0.14199592939758077,
+   "page": 68,
+   "pass": true,
+   "rho_ulps": 0.010304334940869353,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.5986041654796281,
+   "T_ulps": -0.17163137169973197,
+   "altitude_m": -900.0,
+   "other_altitude_m": -0.12744132742886904,
+   "page": 68,
+   "pass": true,
+   "rho_ulps": 0.10008485030521541,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.30394060795060795,
+   "T_ulps": -0.2611214496823777,
+   "altitude_m": -850.0,
+   "other_altitude_m": -0.1136736231252371,
+   "page": 68,
+   "pass": true,
+   "rho_ulps": 0.4169332259107428,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.3171843435620758,
+   "T_ulps": -0.34549681356566,
+   "altitude_m": -800.0,
+   "other_altitude_m": -0.10069279791616736,
+   "page": 68,
+   "pass": true,
+   "rho_ulps": -0.03972475671076836,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.893482452158878,
+   "T_ulps": -0.49245292632349447,
+   "altitude_m": 3050.0,
+   "other_altitude_m": -0.4626995497983444,
+   "page": 70,
+   "pass": true,
+   "rho_ulps": -0.3599236987228415,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.9136329866237247,
+   "T_ulps": -0.1782521833320061,
+   "altitude_m": 3100.0,
+   "other_altitude_m": 0.48896187435411775,
+   "page": 70,
+   "pass": true,
+   "rho_ulps": -0.2713902805484558,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.2136028806489776,
+   "T_ulps": 0.14105374975770246,
+   "altitude_m": 3150.0,
+   "other_altitude_m": 0.4398378846512969,
+   "page": 70,
+   "pass": true,
+   "rho_ulps": -0.34540740933008957,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.2757323405205625,
+   "T_ulps": 0.048980430761957905,
+   "altitude_m": 7000.0,
+   "other_altitude_m": 0.3001568568042785,
+   "page": 72,
+   "pass": true,
+   "rho_ulps": -0.16717132836907567,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.42850568356698204,
+   "T_ulps": -0.23387948365893863,
+   "altitude_m": 7050.0,
+   "other_altitude_m": 0.18982761286588357,
+   "page": 72,
+   "pass": true,
+   "rho_ulps": 0.04946326895849395,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.22013155073068447,
+   "T_ulps": 0.4883562915836137,
+   "altitude_m": 7100.0,
+   "other_altitude_m": 0.07871441667703039,
+   "page": 72,
+   "pass": true,
+   "rho_ulps": -0.27348177508157434,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.6434244883678275,
+   "T_ulps": 0.21568763631307775,
+   "altitude_m": 7150.0,
+   "other_altitude_m": -0.033182713284986676,
+   "page": 72,
+   "pass": true,
+   "rho_ulps": -0.1404632671175854,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.9607392333549569,
+   "T_ulps": -0.4872955444739091,
+   "altitude_m": 11000.0,
+   "other_altitude_m": -0.001954531620867783,
+   "page": 74,
+   "pass": true,
+   "rho_ulps": 0.1564186560165659,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.05704466387328466,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 11100.0,
+   "other_altitude_m": -0.34871116948670533,
+   "page": 74,
+   "pass": true,
+   "rho_ulps": -0.11420459863353825,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.6629600500787092,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 11200.0,
+   "other_altitude_m": 0.30140236301485857,
+   "page": 74,
+   "pass": true,
+   "rho_ulps": -0.3229445617980442,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.71132321752998,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 11300.0,
+   "other_altitude_m": -0.051613786665257066,
+   "page": 74,
+   "pass": true,
+   "rho_ulps": 0.21963172434635855,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.944345289937587,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 19000.0,
+   "other_altitude_m": 0.3793523789936444,
+   "page": 76,
+   "pass": true,
+   "rho_ulps": -0.43505933038090466,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.08451905627993028,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 19100.0,
+   "other_altitude_m": -0.2173254582194204,
+   "page": 76,
+   "pass": true,
+   "rho_ulps": -0.17473595507744297,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.8991887121965192,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 19200.0,
+   "other_altitude_m": 0.1828786414480419,
+   "page": 76,
+   "pass": true,
+   "rho_ulps": -0.39399389884786634,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.14361601028411997,
+   "T_ulps": -2.8421709430404007e-11,
+   "altitude_m": 19300.0,
+   "other_altitude_m": -0.4200351752951974,
+   "page": 76,
+   "pass": true,
+   "rho_ulps": -0.3218644329117115,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.07204177254038768,
+   "T_ulps": -0.0415751208038273,
+   "altitude_m": 27100.0,
+   "other_altitude_m": -0.04157512078018044,
+   "page": 78,
+   "pass": true,
+   "rho_ulps": -0.007916414419828488,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.7748734163151028,
+   "T_ulps": 0.10965847872057566,
+   "altitude_m": 27200.0,
+   "other_altitude_m": 0.10965847875922918,
+   "page": 78,
+   "pass": true,
+   "rho_ulps": -0.11666234643603612,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.7893460619570192,
+   "T_ulps": 0.2577858687402568,
+   "altitude_m": 27300.0,
+   "other_altitude_m": 0.2577858687545813,
+   "page": 78,
+   "pass": true,
+   "rho_ulps": -0.11928164994623458,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.046666063884259756,
+   "T_ulps": 0.40280719517227226,
+   "altitude_m": 27400.0,
+   "other_altitude_m": 0.4028071951761376,
+   "page": 78,
+   "pass": true,
+   "rho_ulps": -0.1322525643304706,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.1493644350514245,
+   "T_ulps": 0.079949447723493,
+   "altitude_m": 38200.0,
+   "other_altitude_m": -0.1857323400909081,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": -0.2744349473799562,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.5645805784704194,
+   "T_ulps": 0.3923644827636963,
+   "altitude_m": 38400.0,
+   "other_altitude_m": 0.42584445814281935,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": -0.3655957132604054,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.14587112246111644,
+   "T_ulps": -0.3298275657925842,
+   "altitude_m": 38600.0,
+   "other_altitude_m": 0.025061583655769937,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": -0.37522524710606464,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": -0.026274842324092162,
+   "T_ulps": -0.08662345135235228,
+   "altitude_m": 38800.0,
+   "other_altitude_m": -0.38807980404089903,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": 0.07627691461092878,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.16240181960336386,
+   "T_ulps": 0.0,
+   "altitude_m": 48200.0,
+   "other_altitude_m": 0.27520177312544547,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": -0.39225628997328554,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.7930510594111871,
+   "T_ulps": 0.0,
+   "altitude_m": 49000.0,
+   "other_altitude_m": 0.18143809811590472,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": -0.28339085634361205,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.7331783600350582,
+   "T_ulps": 0.0,
+   "altitude_m": 49800.0,
+   "other_altitude_m": -0.10910025745397434,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": 0.1941106887140727,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.09299649122995744,
+   "T_ulps": 0.0,
+   "altitude_m": 50000.0,
+   "other_altitude_m": -0.2124722519874922,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": -0.21965738367752882,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.472343149937604,
+   "T_ulps": 0.0,
+   "altitude_m": 50500.0,
+   "other_altitude_m": -0.024680105365405325,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": -0.7598643686165286,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.009028388914256169,
+   "T_ulps": 0.0,
+   "altitude_m": 51000.0,
+   "other_altitude_m": 0.08630090424412629,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": 0.15338673057391228,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.821685885943335,
+   "T_ulps": -0.1373685174712591,
+   "altitude_m": 51500.0,
+   "other_altitude_m": 0.12048875624168431,
+   "page": 80,
+   "pass": true,
+   "rho_ulps": -0.47023075809690323,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.6661396983409507,
+   "T_ulps": -0.11522720325274349,
+   "altitude_m": 60000.0,
+   "other_altitude_m": -0.030275998840807006,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": -0.21923524839615424,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.14151610802370929,
+   "T_ulps": 0.05083130415073356,
+   "altitude_m": 60500.0,
+   "other_altitude_m": -0.3752968943445012,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": -0.5970906552716683,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.5354807221857882,
+   "T_ulps": -0.5690428725699803,
+   "altitude_m": 61000.0,
+   "other_altitude_m": 0.20322959734039614,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": 0.2903799734953888,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.9331593130906811,
+   "T_ulps": 0.025100237309061413,
+   "altitude_m": 61500.0,
+   "other_altitude_m": -0.29467865619517397,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": 0.16783075861134464,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.4290784414405502,
+   "T_ulps": 0.1307986017877738,
+   "altitude_m": 75000.0,
+   "other_altitude_m": 0.43460069909633603,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": 0.07333107436032067,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": -0.09957008596794825,
+   "T_ulps": -0.19396570621665887,
+   "altitude_m": 76000.0,
+   "other_altitude_m": 0.09698285309423227,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": -0.18214580036179362,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.06850466270635902,
+   "T_ulps": 0.08848037057873626,
+   "altitude_m": 77000.0,
+   "other_altitude_m": 0.4557598147075623,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": -0.027657787003568593,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.6743531267144887,
+   "T_ulps": -0.022146259880173602,
+   "altitude_m": 78000.0,
+   "other_altitude_m": 0.5110731299355393,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": -0.48632196277583867,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": -0.023726841333684967,
+   "T_ulps": -0.526128513712365,
+   "altitude_m": 79000.0,
+   "other_altitude_m": 0.26306425684015267,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": -0.46172593870584355,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.735450545408245,
+   "T_ulps": -0.4237491311869235,
+   "altitude_m": 80000.0,
+   "other_altitude_m": -0.28812543442472816,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": 0.03203685810764639,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.07630079303620751,
+   "T_ulps": 0.1736887058427783,
+   "altitude_m": 85000.0,
+   "other_altitude_m": 0.41315564706746954,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": -0.9949564737772804,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.2701675451497604,
+   "T_ulps": -0.5345665639993058,
+   "altitude_m": 85500.0,
+   "other_altitude_m": 0.2672832819953328,
+   "page": 82,
+   "pass": true,
+   "rho_ulps": -1.2021084502002426,
+   "table": "geometric_pages"
+  },
+  {
+   "P_ulps": 0.04618310575979501,
+   "T_ulps": -0.40916898115028744,
+   "altitude_m": 86000.0,
+   "other_altitude_m": 0.0458449057477992,
+   "page": 83,
+   "pass": true,
+   "rho_ulps": -0.17621866752584497,
+   "table": "geometric_pages"
+  }
+ ],
+ "summary": {
+  "outside_rounding_T": 3,
+  "outside_rounding_other_altitude": 3,
+  "outside_rounding_rho": 4,
+  "outside_truncation_P": 4,
+  "rows": 97,
+  "rows_pass": 97,
+  "worst_ulps": 1.2021084502002426
+ }
+}

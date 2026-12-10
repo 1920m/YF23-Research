@@ -50,7 +50,7 @@ TEST_CASE("[E] model values match the 30-digit SymPy evaluation", "[atmo]") {
 
 TEST_CASE("[R] layer base pressures and sea-level values match the published 1976 table", "[atmo]") {
     // Published values as reproduced on Wikipedia "U.S. Standard Atmosphere" (oldid 1390431815), 6 significant
-    // digits; tolerance = half a unit in the last printed digit. Primary-document check pending (R-023).
+    // digits; tolerance = half a unit in the last printed digit. Primary-document rows: the next test case.
     const struct { double H, P, half_ulp; } pub[] = {
         {11000, 22632.1, 0.05}, {20000, 5474.89, 0.005}, {32000, 868.019, 0.0005},
         {47000, 110.906, 0.0005}, {51000, 66.9389, 0.00005}, {71000, 3.95642, 0.000005},
@@ -63,6 +63,34 @@ TEST_CASE("[R] layer base pressures and sea-level values match the published 197
     CHECK_THAT(s0.density_kg_m3, WithinAbs(1.2250, 0.00005));
     CHECK_THAT(s0.temperature_K, WithinAbs(288.15, 1e-12));
     CHECK_THAT(s0.pressure_Pa, WithinAbs(101325.0, 1e-9));
+}
+
+TEST_CASE("[R] rows of the primary 1976 document, Table I, in every layer", "[atmo]") {
+    // NOAA-S/T 76-1562 Table I (NTRS 19770009539, PDF pp. 65-82), transcribed as printed (all 97 rows:
+    // data/reference/gate1_atmosphere/ussa1976/table1_rows.json, checked by validation gate1_table_check).
+    // Tolerance 1.5 units in the last printed digit: the table rounds T and rho but truncates P (deviations in
+    // [0, 1) ulp), and its 1976 numerics differ from exact by up to 1.2 ulp (rho at 85.5 km); see table_check.cpp.
+    const struct { bool geopotential; double alt, T, T_ulp, P_mb, P_ulp, rho, rho_ulp; } rows[] = {
+        {true, -5000, 320.650, 1e-3, 1.7768e3, 1e-1, 1.9305, 1e-4},
+        {true, 3000, 268.650, 1e-3, 7.0108e2, 1e-2, 9.0912e-1, 1e-5},
+        {true, 11000, 216.650, 1e-3, 2.2632e2, 1e-2, 3.6392e-1, 1e-5},
+        {true, 19000, 216.650, 1e-3, 6.4100e1, 1e-3, 1.0307e-1, 1e-5},
+        {true, 27000, 223.650, 1e-3, 1.8474e1, 1e-3, 2.8777e-2, 1e-6},
+        {true, 38200, 246.010, 1e-3, 3.5543, 1e-4, 5.0332e-3, 1e-7},
+        {true, 50000, 270.650, 1e-3, 7.5944e-1, 1e-5, 9.7752e-4, 1e-8},
+        {true, 61000, 242.650, 1e-3, 1.7660e-1, 1e-5, 2.5355e-4, 1e-8},
+        {true, 78000, 200.650, 1e-3, 1.2501e-2, 1e-6, 2.1705e-5, 1e-9},
+        {false, -900, 294.001, 1e-3, 1.1261e3, 1e-1, 1.3344, 1e-4},
+        {false, 7000, 242.700, 1e-3, 4.1105e2, 1e-2, 5.9002e-1, 1e-5},
+        {false, 85500, 187.920, 1e-3, 4.0802e-3, 1e-7, 7.5641e-6, 1e-10},
+    };
+    for (const auto& r : rows) {
+        INFO((r.geopotential ? "H = " : "Z = ") << r.alt << " m");
+        const auto s = r.geopotential ? us::at_geopotential(r.alt) : us::at_geometric(r.alt);
+        CHECK_THAT(s.molecular_temperature_K, WithinAbs(r.T, 1.5 * r.T_ulp));
+        CHECK_THAT(s.pressure_Pa / 100.0, WithinAbs(r.P_mb, 1.5 * r.P_ulp));
+        CHECK_THAT(s.density_kg_m3, WithinAbs(r.rho, 1.5 * r.rho_ulp));
+    }
 }
 
 TEST_CASE("[P] hydrostatic balance dP/dH = -rho g0", "[atmo]") {

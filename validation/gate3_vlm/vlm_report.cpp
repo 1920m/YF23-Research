@@ -6,6 +6,7 @@
 // Also writes yf23_panels.json: the YF-23 trapezoid at 16x64 panels, corners and loads at 5 deg (for figures and
 // Blender). Build with the core-rel preset (Release).
 #include "../common/run_meta.hpp"
+#include "planforms.hpp"
 
 #include <yf23_physics/aero/vlm.hpp>
 #include <yf23_physics/data/specs.hpp>
@@ -23,6 +24,9 @@ namespace fs = std::filesystem;
 namespace ae = yf23::aero;
 using Eigen::Vector3d;
 using std::numbers::pi;
+using yf23::validation::gate3::Extrapolated;
+using yf23::validation::gate3::richardson;
+using yf23::validation::gate3::tapered;
 
 namespace {
 struct Case {
@@ -32,26 +36,6 @@ struct Case {
     double AR, le_sweep_rad;
 };
 
-struct Extrapolated {
-    double order, value, U;  // U = |finest - extrapolated|, the discretisation-error estimate
-};
-Extrapolated richardson(double f1, double f2, double f3) {  // ratio-2 ladder, coarse to fine
-    const double d1 = f2 - f1, d2 = f3 - f2, p = std::log2(d1 / d2);
-    const double ext = f3 + d2 / (std::pow(2.0, p) - 1.0);
-    return {p, ext, std::abs(f3 - ext)};
-}
-
-// Straight-tapered planform from LE sweep, TE sweep and root chord, apex at the origin, cosine spanwise stations.
-ae::Surface tapered(double b, double cr, double tan_le, double tan_te, int nc, int ns) {
-    std::vector<ae::Section> sec;
-    for (int j = 0; j <= ns; ++j) {
-        double y = -0.5 * b * std::cos(pi * j / ns);
-        if (2 * j == ns) y = 0.0;
-        const double ay = std::abs(y), xle = ay * tan_le, xte = cr + ay * tan_te;
-        sec.push_back({Vector3d(xle, y, 0.0), std::max(0.0, xte - xle), 0.0});
-    }
-    return ae::Surface::from_sections("wing", sec, nc, ae::Spacing::uniform);
-}
 }  // namespace
 
 int main(int argc, char** argv) {

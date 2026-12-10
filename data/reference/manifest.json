@@ -1,0 +1,29 @@
+{
+ "about": "Reference documents downloaded for validation. The PDFs are kept locally (git-ignored); check a copy against its SHA-256.",
+ "documents": [
+  {
+   "file": "gate1_atmosphere/ussa1976/NASA-TM-X-74335_USSA1976.pdf",
+   "title": "U.S. Standard Atmosphere, 1976",
+   "report_numbers": ["NOAA-S/T-76-1562", "NASA-TM-X-74335"],
+   "ntrs_id": "19770009539",
+   "url": "https://ntrs.nasa.gov/api/citations/19770009539/downloads/19770009539.pdf",
+   "downloaded": "2026-12-10",
+   "bytes": 18101069,
+   "sha256": "23eb6b68346d4abc6071fc598872d51c40cf8c613d1a5d1006c6261bcd09dcea",
+   "used_by": "Gate 1 (atmosphere tables)"
+  },
+  {
+   "file": "gate3_vlm/polhamus_tnd3767/NASA-TN-D-3767_Polhamus1966.pdf",
+   "title": "A concept of the vortex lift of sharp-edge delta wings based on a leading-edge-suction analogy",
+   "authors": ["E. C. Polhamus"],
+   "report_numbers": ["NASA-TN-D-3767"],
+   "year": 1966,
+   "ntrs_id": "19670003842",
+   "url": "https://ntrs.nasa.gov/api/citations/19670003842/downloads/19670003842.pdf",
+   "downloaded": "2026-12-10",
+   "bytes": 1082323,
+   "sha256": "7a3dc9a5cbb2110cf2bb2a6a5a109661340d7bfa1946888946dcb22a863afcd6",
+   "used_by": "Gate 3 (vortex-lift validation: Fig. 12 digitized to gate3_vlm/polhamus_tnd3767/fig12_digitized.json)"
+  }
+ ]
+}

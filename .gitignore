@@ -49,3 +49,6 @@ blender/live/
 
 # JSBSim default output files from cross-check runs
 JSBout*.csv
+
+# Downloaded reference documents (kept locally, cited with URL and SHA-256)
+data/reference/**/*.pdf
